@@ -1,0 +1,967 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# MODEL_MANIFEST — one block per composite version, appended in order, never
+# edited. Each block: legs and their families, the four stamps, the accepting
+# rung's two Stage 2 bars (and the dIC, β and ex-regime diagnostics), the
+# version's own `--baseline --stage 2` statistics (GROSS, hedged, with the raw
+# series and β beside), the Stage 3 construction table and three lines of
+# character. Format: research/RECORDS.md.
+schema_version: 5
+holdout: {status: spent, spent_on: "2026-10-02", data_sha: 42587e08609a, composite_sha: 7fe6f001e708, model_version: v14, runs: ["054", "055", "056", "057"], canonical: "054 cut_holdout_*"}   # written once, ever, at the spend (docs/DECISIONS.md D8)
+tags:   # version -> annotated tag -> commit, from `git tag -l 'v*'` and `git rev-parse <tag>^{commit}`; added 2026-10-02 for the paper; version blocks below unchanged; tags never moved
+  v0:  {tag: v0-baseline,         commit: de3f3b6102c10c7deb5e99d6557cb064afc44073}
+  v1:  {tag: v1-add-PctAcc,       commit: 2e37d4bbcea9e0228aade37e9037a07d504f0340, version_commit: 0d52a33dea348a16760d38517432970980ee9849, mispointed: true}   # MIS-POINTED: the tag annotates 2e37d4b (ladder-1 rows, pre-v1), not the v1 commit 0d52a33; not moved (process_finding tag_v1_mispointed); the owner decides
+  v2:  {tag: v2-add-CBOperProf,   commit: b892fd8b64e49682d94694640db6b6bb2a40b726}
+  v3:  {tag: v3-add-ShareIss5Y,   commit: 9f95f366732933235bf3bd368c5500302a52ab8c}
+  v4:  {tag: v4-add-cfp,          commit: ba822a37081ad806b6ceb7b82feead0a21f5e9df}
+  v5:  {tag: v5-add-XFIN,         commit: 7fb7fcbc79c5be3f656c75951fdf532536a82999}
+  v6:  {tag: v6-add-GP,           commit: 78e1ad357a58e5f281a58d1cc8f4a81c6fe767c2}
+  v7:  {tag: v7-add-MaxRet,       commit: 9ca72f2c5113ffcd7b559ef0cda52cf435d511ea}
+  v8:  {tag: v8-add-roaq,         commit: 9d80c1ef82ba4f14e7663bce65ef783a0254af9d}
+  v9:  {tag: v9-add-RoE,          commit: aa12f9c87e979e8b9abc34c18a4f67b48498581d}
+  v10: {tag: v10-add-IdioVol3F,   commit: 74eaad843573d2ba0f643941d487ecd0a5b95d2c}
+  v11: {tag: v11-add-STreversal,  commit: 2e4e543b4f16fd5b77ea296e35005162fa78fa42}
+  v12: {tag: v12-add-zerotrade6M, commit: bf17998008c0e298d7a7171f84d3aca7d9039462}
+  v13: {tag: v13-add-VolumeTrend, commit: 986de788e33ee4b0708e87cfbe81e563fd54edc0}
+  v14: {tag: v14-add-TrendFactor, commit: 4a6ade91b454a4a48148fdbbe4f487bafdacf440}
+versions:
+  - version: v0
+    date: "2026-09-30"
+    git_tag: v0-baseline                 # owed; created by the coordinator
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+    families: "size:Size|value:Value|profitability:Profitability|investment:Investment|momentum:Momentum"
+    construction_rule: "two-level family blend (1/5 per family, equal within, renormalised) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: f9d9d9d95731, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet: null                        # seed composite; no accepting rung
+    baseline:                            # run 001, GROSS; LS figures hedged, raw and beta beside
+      run: "001"
+      ic: {ic_mean: 0.0145, ic_tstat_nw: 2.62, icir: 0.182, ic_half1_mean: 0.0275, ic_half2_mean: 0.0016}
+      ic_decay: {h1: 0.0096, h2: 0.0085, h3: 0.0103, h6: 0.0096, h12: 0.0115}
+      ls_hedged: {ls_sharpe: 0.600, ls_tstat_nw: 2.26, ls_ann_return_pct: 7.32, ls_ann_vol_pct: 12.20, ls_maxdd_pct: -45.56, ls_hit_rate_pct: 55.1}
+      breadth: {turnover_d10_pct: 28.0, turnover_d1_pct: 23.7, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.483,0.739,0.771,0.874,0.886,1.070,1.124,1.215,1.256,1.252"
+      ls_raw: {ls_raw_sharpe: 0.719, ls_raw_ann_return_pct: 9.23, ls_raw_maxdd_pct: -41.64}
+      beta: {ls_beta_mean: -0.085, ls_beta_fullwindow: -0.140, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.159, ls_top_years: "2000,2001,2003", ls_top_years_share_pct: 79.4}
+      bear_bull: {ls_sharpe_bear: 1.074, ls_sharpe_bull: 0.456, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0154, raw_ls_sharpe: 0.319, n: 393}, MID: {ic: 0.0118, raw_ls_sharpe: 0.633, n: 589}, SMALL: {ic: 0.0155, raw_ls_sharpe: 0.755, n: 981}}
+      coverage: {leg_coverage_pct_full: 91.6, leg_coverage_worst: "f_prof 93.1%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 002, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "002"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.600, 2.26, 7.32, 12.20, -45.6, -33.1, 28.0, 23.7, 0.719, -0.14, 0.16]
+      tier_neutral:      [0.639, 2.43, 7.91, 12.37, -50.5, -36.5, 31.2, 28.2, 0.642, -0.23, 0.13]
+      icir_weighted:     [0.643, 2.96, 9.48, 14.73, -27.9, -27.9, 27.1, 26.8, 0.441, -0.45, 0.31]
+      buffered:          [0.555, 2.13, 6.32, 11.37, -43.4, -30.9, 15.2, 10.9, 0.670, -0.14, 0.14]
+      vol_targeted:      [0.306, 1.28, 3.69, 12.04, -50.7, -29.2, 28.0, 23.7, 0.476, -0.02, 0.08]
+      icir_weights_avg: "Size=0.043;Value=0.137;Profitability=0.451;Investment=0.141;Momentum=0.228"
+    character:
+      - "Information is thin and front-loaded: NW t 2.62, second-half IC 0.0016, negative IC 2017-2020; 2000/2001/2003 carry 79% of the summed LS return (ex-top-years Sharpe 0.16); bear 1.07 vs bull 0.46."
+      - "Early blend is thinner than 91.6% full-leg coverage says: Profitability 56.0% and Investment 47.8% at the 1998-12 probe, i.e. in the years that carry the return; decile spread is short-leg-led (D1-D2 0.26), economics small-cap (MEGA raw Sharpe 0.32)."
+      - "Hedge cost 0.12 Sharpe (raw 0.72 -> 0.60, 1.9 pp/yr) on a negative-beta LS (-0.14): the ex-ante beta is small and noisy; on icir_weighted (beta -0.45) the same hedge adds 0.20 Sharpe by adding back market exposure."
+  - version: v1
+    date: "2026-10-01"
+    git_tag: v1-add-PctAcc               # MIS-POINTED: tag sits on 2e37d4b (pre-v1); v1 is commit 0d52a33. Not moved (tags are never moved); owner to decide (process_finding tag_v1_mispointed)
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+    families: "size:Size|value:Value|profitability:Profitability|investment:Investment,PctAcc|momentum:Momentum"
+    construction_rule: "two-level family blend (1/5 per family, equal within: Investment and PctAcc 0.10 each, renormalised) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: cbeb16455bf4, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 012, ladder 1 rung 1 (stage2_order rank 1), base v0 (5 legs)
+      run: "012"
+      rung: 1
+      base: v0
+      bars: {resid_ic_tstat_nw: 4.6736, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: 0.0874, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0098, resid_ic_share: 0.88, paired_delta_ic_mean: 0.0023, paired_delta_ic_tstat: 2.81, paired_delta_ls_ann_pct: 0.06, raw_delta_ls_ann_pct: -0.01, spanning_alpha_tstat_nw: 2.47, spanning_r2: 0.15, corr_to_composite: 0.39, delta_ls_sharpe: 0.014, maxdd_worsening_pct: -4.28}
+      beta_regime: {base_ls_beta_fullwindow: -0.140, cand_ls_beta_fullwindow: -0.121, base_ls_beta_mean: -0.085, cand_ls_beta_mean: -0.074, base_ls_raw_sharpe: 0.719, cand_ls_raw_sharpe: 0.737, base_ls_sharpe_ex_top_years: 0.159, cand_ls_sharpe_ex_top_years: 0.202}
+    baseline:                            # run 013, GROSS; LS figures hedged, raw and beta beside; equals run 012 rung 1 WITH arm to six places
+      run: "013"
+      ic: {ic_mean: 0.0169, ic_tstat_nw: 3.02, icir: 0.209, ic_half1_mean: 0.0304, ic_half2_mean: 0.0033}
+      ic_decay: {h1: 0.0113, h2: 0.0097, h3: 0.0116, h6: 0.0097, h12: 0.0120}
+      ls_hedged: {ls_sharpe: 0.614, ls_tstat_nw: 2.34, ls_ann_return_pct: 7.38, ls_ann_vol_pct: 12.02, ls_maxdd_pct: -41.28, ls_hit_rate_pct: 56.5}
+      breadth: {turnover_d10_pct: 27.6, turnover_d1_pct: 24.1, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.488,0.677,0.740,0.919,0.993,0.992,1.044,1.178,1.382,1.256"
+      ls_raw: {ls_raw_sharpe: 0.737, ls_raw_ann_return_pct: 9.22, ls_raw_maxdd_pct: -38.13}
+      beta: {ls_beta_mean: -0.074, ls_beta_fullwindow: -0.121, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.202, ls_top_years: "2000,2001,2003", ls_top_years_share_pct: 74.9}
+      bear_bull: {ls_sharpe_bear: 0.853, ls_sharpe_bull: 0.554, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0159, raw_ls_sharpe: 0.276, n: 393}, MID: {ic: 0.0147, raw_ls_sharpe: 0.735, n: 589}, SMALL: {ic: 0.0193, raw_ls_sharpe: 0.706, n: 981}}
+      coverage: {leg_coverage_pct_full: 91.4, leg_coverage_worst: "f_prof 93.1%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 014, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "014"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.614, 2.34, 7.38, 12.02, -41.3, -30.3, 27.6, 24.1, 0.737, -0.12, 0.20]
+      tier_neutral:      [0.604, 2.35, 7.67, 12.69, -49.4, -32.3, 31.2, 28.9, 0.640, -0.20, 0.13]
+      icir_weighted:     [0.709, 3.15, 8.48, 11.97, -27.3, -26.9, 26.4, 27.2, 0.494, -0.39, 0.36]
+      buffered:          [0.555, 2.13, 6.07, 10.95, -43.5, -28.0, 14.7, 10.7, 0.665, -0.13, 0.14]
+      vol_targeted:      [0.339, 1.38, 4.04, 11.90, -45.0, -29.8, 27.6, 24.1, 0.511, -0.01, 0.13]
+      icir_weights_avg: "Size=0.030;Value=0.093;Profitability=0.322;Investment=0.098;Momentum=0.168;PctAcc=0.290"
+    character:
+      - "PctAcc adds IC, not spread: IC 0.0145 -> 0.0169 (NW t 2.62 -> 3.02, paired dIC t 2.81) while hedged LS return moves 7.32 -> 7.38%/yr (raw 9.23 -> 9.22); residual IC t 4.67 at 88% of its own IC, the near-orthogonal accrual signal it was expected to be."
+      - "Still front-loaded: second-half IC 0.0033, 2017-2020 annual IC negative; 2000/2001/2003 carry 75% of the summed LS (ex-top-years Sharpe 0.20); MaxDD improves 45.6 -> 41.3; MEGA raw Sharpe 0.28 vs MID/SMALL 0.74/0.71."
+      - "Beta -0.12 full-window; the hedge still costs 1.8 pp/yr (raw 0.74 -> hedged 0.61 Sharpe); icir_weighted puts 0.29 on PctAcc and reaches 0.709 hedged at beta -0.39 (raw 0.494)."
+  - version: v2
+    date: "2026-10-01"
+    git_tag: v2-add-CBOperProf  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+    families: "size:Size|value:Value|profitability:Profitability,CBOperProf|investment:Investment,PctAcc|momentum:Momentum"
+    construction_rule: "two-level family blend (1/5 per family, equal within: Profitability/CBOperProf and Investment/PctAcc 0.10 each, renormalised) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 8b444636f0a1, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 012, ladder 1 rung 2 (stage2_order rank 2), base v1 (6 legs)
+      run: "012"
+      rung: 2
+      base: v1
+      bars: {resid_ic_tstat_nw: 3.0204, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: 0.9458, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0104, resid_ic_share: 0.50, paired_delta_ic_mean: -0.0000, paired_delta_ic_tstat: -0.01, paired_delta_ls_ann_pct: 0.44, raw_delta_ls_ann_pct: 0.31, spanning_alpha_tstat_nw: 3.71, spanning_r2: 0.04, corr_to_composite: 0.19, delta_ls_sharpe: 0.047, maxdd_worsening_pct: -4.22}
+      beta_regime: {base_ls_beta_fullwindow: -0.121, cand_ls_beta_fullwindow: -0.122, base_ls_beta_mean: -0.074, cand_ls_beta_mean: -0.063, base_ls_raw_sharpe: 0.737, cand_ls_raw_sharpe: 0.777, base_ls_sharpe_ex_top_years: 0.202, cand_ls_sharpe_ex_top_years: 0.249}
+    baseline:                            # run 015, GROSS; LS figures hedged, raw and beta beside; equals run 012 rung 2 WITH arm to six places
+      run: "015"
+      ic: {ic_mean: 0.0169, ic_tstat_nw: 3.02, icir: 0.210, ic_half1_mean: 0.0312, ic_half2_mean: 0.0025}
+      ic_decay: {h1: 0.0110, h2: 0.0095, h3: 0.0113, h6: 0.0093, h12: 0.0116}
+      ls_hedged: {ls_sharpe: 0.661, ls_tstat_nw: 2.52, ls_ann_return_pct: 7.82, ls_ann_vol_pct: 11.84, ls_maxdd_pct: -37.07, ls_hit_rate_pct: 55.8}
+      breadth: {turnover_d10_pct: 28.0, turnover_d1_pct: 24.4, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.470,0.624,0.767,0.890,0.941,1.040,1.049,1.212,1.414,1.264"
+      ls_raw: {ls_raw_sharpe: 0.777, ls_raw_ann_return_pct: 9.53, ls_raw_maxdd_pct: -34.50}
+      beta: {ls_beta_mean: -0.063, ls_beta_fullwindow: -0.122, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.249, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 71.7}
+      bear_bull: {ls_sharpe_bear: 0.923, ls_sharpe_bull: 0.573, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0162, raw_ls_sharpe: 0.349, n: 393}, MID: {ic: 0.0144, raw_ls_sharpe: 0.743, n: 589}, SMALL: {ic: 0.0194, raw_ls_sharpe: 0.781, n: 981}}
+      coverage: {leg_coverage_pct_full: 72.7, leg_coverage_worst: "f_cbop 73.4%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 016, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "016"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.661, 2.52, 7.82, 11.84, -37.1, -27.9, 28.0, 24.4, 0.777, -0.12, 0.25]
+      tier_neutral:      [0.692, 2.72, 8.28, 11.96, -43.5, -30.4, 31.9, 29.5, 0.714, -0.20, 0.24]
+      icir_weighted:     [0.813, 3.54, 9.65, 11.87, -25.1, -25.1, 24.7, 25.6, 0.499, -0.47, 0.46]
+      buffered:          [0.632, 2.40, 6.80, 10.77, -41.5, -26.7, 15.0, 11.1, 0.745, -0.12, 0.20]
+      vol_targeted:      [0.378, 1.53, 4.46, 11.79, -41.8, -27.5, 28.0, 24.4, 0.543, -0.02, 0.15]
+      icir_weights_avg: "Size=0.024;Value=0.074;Profitability=0.238;Investment=0.076;Momentum=0.133;PctAcc=0.229;CBOperProf=0.228"
+    character:
+      - "CBOperProf adds spread and drawdown protection, not IC: IC 0.0169 -> 0.0169 (paired dIC t -0.01) while hedged Sharpe 0.614 -> 0.661, return 7.38 -> 7.82%/yr and MaxDD -41.3 -> -37.1; residual IC t 3.02 at 50% of its own IC (half overlaps v0 Profitability)."
+      - "Still front-loaded: second-half IC 0.0025; 2000/2001/2021 carry 72% of the summed LS (ex-top-years Sharpe 0.25); bear 0.92 vs bull 0.57; MEGA raw Sharpe 0.35 vs MID/SMALL 0.74/0.78."
+      - "Full-leg coverage 91.4 -> 72.7%: CBOperProf covers Financials/Real Estate at 3.4/1.8% (OSAP SIC exclusion), where profitability is Profitability alone; beta -0.12 unchanged, hedge still costs 1.7 pp/yr (raw Sharpe 0.78 vs hedged 0.66)."
+  - version: v3
+    date: "2026-10-01"
+    git_tag: v3-add-ShareIss5Y  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+    families: "size:Size|value:Value|profitability:Profitability,CBOperProf|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y"
+    construction_rule: "two-level family blend (1/6 per family, equal within: Profitability/CBOperProf and Investment/PctAcc 0.083 each, ShareIss5Y 0.167; renormalised over available families, so 1999-01..2003-05 is the 5-family v2 blend) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 73ee92fe0723, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 012, ladder 1 rung 3 (stage2_order rank 3), base v2 (7 legs); first new-family version
+      run: "012"
+      rung: 3
+      base: v2
+      bars: {resid_ic_tstat_nw: 3.6085, resid_ic_bound: "> 2.0", resid_ic_n: 223, paired_delta_ls_tstat: 2.8334, guard_bound: ">= -2.0", guard_n: 276}
+      diagnostics: {resid_ic_mean: 0.0120, resid_ic_share: 0.76, paired_delta_ic_mean: 0.0047, paired_delta_ic_tstat: 3.03, paired_delta_ls_ann_pct: 2.47, raw_delta_ls_ann_pct: 1.46, spanning_alpha_tstat_nw: 4.51, spanning_r2: 0.02, corr_to_composite: 0.12, delta_ls_sharpe: 0.187, maxdd_worsening_pct: 4.86}
+      beta_regime: {base_ls_beta_fullwindow: -0.122, cand_ls_beta_fullwindow: -0.192, base_ls_beta_mean: -0.063, cand_ls_beta_mean: -0.158, base_ls_raw_sharpe: 0.777, cand_ls_raw_sharpe: 0.874, base_ls_sharpe_ex_top_years: 0.249, cand_ls_sharpe_ex_top_years: 0.465}
+    baseline:                            # run 017, GROSS; LS figures hedged, raw and beta beside; equals run 012 rung 3 WITH arm to six places
+      run: "017"
+      ic: {ic_mean: 0.0215, ic_tstat_nw: 3.98, icir: 0.284, ic_half1_mean: 0.0336, ic_half2_mean: 0.0095}
+      ic_decay: {h1: 0.0155, h2: 0.0141, h3: 0.0159, h6: 0.0141, h12: 0.0153}
+      ls_hedged: {ls_sharpe: 0.848, ls_tstat_nw: 3.18, ls_ann_return_pct: 10.29, ls_ann_vol_pct: 12.13, ls_maxdd_pct: -41.92, ls_hit_rate_pct: 59.4}
+      breadth: {turnover_d10_pct: 26.3, turnover_d1_pct: 23.0, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.444,0.553,0.775,0.850,0.955,1.046,1.174,1.199,1.314,1.359"
+      ls_raw: {ls_raw_sharpe: 0.874, ls_raw_ann_return_pct: 10.99, ls_raw_maxdd_pct: -40.33}
+      beta: {ls_beta_mean: -0.158, ls_beta_fullwindow: -0.192, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.465, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 59.9}
+      bear_bull: {ls_sharpe_bear: 1.037, ls_sharpe_bull: 0.806, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0229, raw_ls_sharpe: 0.436, n: 393}, MID: {ic: 0.0204, raw_ls_sharpe: 0.849, n: 589}, SMALL: {ic: 0.0216, raw_ls_sharpe: 0.887, n: 981}}
+      coverage: {leg_coverage_pct_full: 47.6, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 018, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "018"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.848, 3.18, 10.29, 12.13, -41.9, -35.3, 26.3, 23.0, 0.874, -0.19, 0.46]
+      tier_neutral:      [0.909, 3.44, 10.88, 11.97, -44.1, -36.0, 29.3, 26.7, 0.841, -0.26, 0.51]
+      icir_weighted:     [0.948, 4.01, 10.74, 11.32, -31.5, -25.7, 22.6, 23.4, 0.580, -0.47, 0.58]
+      buffered:          [0.789, 2.92, 8.41, 10.66, -42.9, -32.6, 13.9, 10.4, 0.796, -0.20, 0.38]
+      vol_targeted:      [0.655, 2.64, 7.82, 11.94, -42.5, -30.5, 26.3, 23.0, 0.720, -0.11, 0.45]
+      icir_weights_avg: "Size=0.020;Value=0.064;Profitability=0.180;Investment=0.063;Momentum=0.103;PctAcc=0.186;CBOperProf=0.174;ShareIss5Y=0.209"
+    character:
+      - "ShareIss5Y opens external_financing at 1/6 and lifts IC 0.0169 -> 0.0215 (NW t 3.02 -> 3.98), hedged Sharpe 0.661 -> 0.848, ex-top-years Sharpe 0.25 -> 0.46 and second-half IC 0.0025 -> 0.0095; residual IC t 3.61 on 223 months at 76% of its own IC, spanning R2 0.02."
+      - "The guard t 2.83 runs over 276 months, of which the first 53 (1999-01..2003-05) have the family absent and the blend renormalised to v2; the whole delta is 2003-06..2021; raw delta +1.46 pp/yr agrees in sign with the hedged +2.47."
+      - "Costs: beta -0.12 -> -0.19 (the hedge now adds about 1 pp of the guard's delta), MaxDD worse 37.1 -> 41.9 (raw 34.5 -> 40.3), full-leg coverage 72.7 -> 47.6% (history gate plus 62.6% pooled coverage); MEGA raw Sharpe 0.44 vs MID/SMALL 0.85/0.89."
+  - version: v4
+    date: "2026-10-01"
+    git_tag: v4-add-cfp  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y"
+    construction_rule: "two-level family blend (1/6 per family, equal within: Value/cfp, Profitability/CBOperProf, Investment/PctAcc 0.083 each; Size, Momentum, ShareIss5Y 0.167; renormalised over available families) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 3329679c69fb, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 012, ladder 1 rung 4 (stage2_order rank 4), base v3 (8 legs)
+      run: "012"
+      rung: 4
+      base: v3
+      bars: {resid_ic_tstat_nw: 2.9741, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: 2.1869, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0104, resid_ic_share: 0.42, paired_delta_ic_mean: 0.0034, paired_delta_ic_tstat: 3.10, paired_delta_ls_ann_pct: 1.73, raw_delta_ls_ann_pct: 0.92, spanning_alpha_ann_pct: 1.10, spanning_alpha_tstat_nw: 0.40, spanning_beta: 0.62, spanning_r2: 0.26, corr_to_composite: 0.51, delta_ls_sharpe: 0.148, maxdd_worsening_pct: -1.29}
+      beta_regime: {base_ls_beta_fullwindow: -0.192, cand_ls_beta_fullwindow: -0.263, base_ls_beta_mean: -0.158, cand_ls_beta_mean: -0.230, base_ls_raw_sharpe: 0.874, cand_ls_raw_sharpe: 0.913, base_ls_sharpe_ex_top_years: 0.465, cand_ls_sharpe_ex_top_years: 0.614}
+    baseline:                            # run 019, GROSS; LS figures hedged, raw and beta beside; equals run 012 rung 4 WITH arm to six places
+      run: "019"
+      ic: {ic_mean: 0.0249, ic_tstat_nw: 4.51, icir: 0.327, ic_half1_mean: 0.0375, ic_half2_mean: 0.0124}
+      ic_decay: {h1: 0.0183, h2: 0.0169, h3: 0.0185, h6: 0.0160, h12: 0.0175}
+      ls_hedged: {ls_sharpe: 0.996, ls_tstat_nw: 3.78, ls_ann_return_pct: 12.02, ls_ann_vol_pct: 12.07, ls_maxdd_pct: -40.63, ls_hit_rate_pct: 62.7}
+      breadth: {turnover_d10_pct: 25.2, turnover_d1_pct: 22.3, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.354,0.615,0.704,0.854,0.979,1.126,1.122,1.250,1.319,1.346"
+      ls_raw: {ls_raw_sharpe: 0.913, ls_raw_ann_return_pct: 11.90, ls_raw_maxdd_pct: -39.26}
+      beta: {ls_beta_mean: -0.230, ls_beta_fullwindow: -0.263, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.614, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 57.4}
+      bear_bull: {ls_sharpe_bear: 1.230, ls_sharpe_bull: 0.955, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0259, raw_ls_sharpe: 0.490, n: 393}, MID: {ic: 0.0236, raw_ls_sharpe: 0.800, n: 589}, SMALL: {ic: 0.0248, raw_ls_sharpe: 0.931, n: 981}}
+      coverage: {leg_coverage_pct_full: 47.6, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 020, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "020"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.996, 3.78, 12.02, 12.07, -40.6, -29.4, 25.2, 22.3, 0.913, -0.26, 0.61]
+      tier_neutral:      [1.006, 3.90, 12.20, 12.12, -44.7, -34.9, 27.7, 24.8, 0.834, -0.34, 0.67]
+      icir_weighted:     [0.934, 3.85, 10.68, 11.43, -33.4, -25.7, 22.0, 22.5, 0.605, -0.47, 0.56]
+      buffered:          [0.904, 3.38, 9.62, 10.64, -42.2, -28.1, 13.0, 10.2, 0.794, -0.27, 0.51]
+      vol_targeted:      [0.774, 3.18, 8.99, 11.61, -43.4, -27.5, 25.2, 22.3, 0.768, -0.16, 0.56]
+      icir_weights_avg: "Size=0.016;Value=0.050;Profitability=0.154;Investment=0.052;Momentum=0.089;PctAcc=0.156;CBOperProf=0.151;ShareIss5Y=0.185;cfp=0.148"
+    character:
+      - "cfp joins value beside Value (0.083 each) and lifts IC 0.0215 -> 0.0249 (NW t 3.98 -> 4.51), hedged Sharpe 0.848 -> 0.996, ex-top-years Sharpe 0.46 -> 0.61, second-half IC 0.0095 -> 0.0124; portfolio-level spanning alpha t 0.40 (R2 0.26) against stock-level residual IC t 2.97 and paired dIC t 3.10: both reported, not reconciled."
+      - "The hedge adds about 0.8 pp to the guard's delta (hedged +1.73 vs raw +0.92 pp/yr; raw agrees in sign) as beta moves -0.19 -> -0.26; hedged now exceeds raw (0.996 vs 0.913 Sharpe); MaxDD -41.9 -> -40.6; MEGA raw Sharpe 0.49 vs MID/SMALL 0.80/0.93."
+      - "CF (stage2_order rank 14, value, Stage 1 annual-IC correlation 0.96 with cfp) will face a base holding cfp; tier_neutral is the first Stage 3 variant above 1.0 hedged (1.006, raw 0.834, beta -0.34)."
+  - version: v5
+    date: "2026-10-01"
+    git_tag: v5-add-XFIN  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN"
+    construction_rule: "two-level family blend (1/6 per family, equal within: Value/cfp, Profitability/CBOperProf, Investment/PctAcc, ShareIss5Y/XFIN 0.083 each; Size, Momentum 0.167; renormalised over available members, so XFIN carries external_financing alone before ShareIss5Y's 2003-06 start) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: d27916e567f2, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 012, ladder 1 rung 5 (stage2_order rank 5), base v4 (9 legs); last rung of ladder 1
+      run: "012"
+      rung: 5
+      base: v4
+      bars: {resid_ic_tstat_nw: 3.2735, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: -0.6374, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0069, resid_ic_share: 0.41, paired_delta_ic_mean: -0.0005, paired_delta_ic_tstat: -0.62, paired_delta_ls_ann_pct: -0.46, raw_delta_ls_ann_pct: -0.41, spanning_alpha_ann_pct: 2.42, spanning_alpha_tstat_nw: 1.28, spanning_beta: 0.52, spanning_r2: 0.28, corr_to_composite: 0.53, delta_ls_sharpe: -0.082, maxdd_worsening_pct: 7.12}
+      beta_regime: {base_ls_beta_fullwindow: -0.263, cand_ls_beta_fullwindow: -0.344, base_ls_beta_mean: -0.230, cand_ls_beta_mean: -0.298, base_ls_raw_sharpe: 0.913, cand_ls_raw_sharpe: 0.808, base_ls_sharpe_ex_top_years: 0.614, cand_ls_sharpe_ex_top_years: 0.479}
+    baseline:                            # run 021, GROSS; LS figures hedged, raw and beta beside; equals run 012 rung 5 WITH arm to six places
+      run: "021"
+      ic: {ic_mean: 0.0245, ic_tstat_nw: 4.27, icir: 0.309, ic_half1_mean: 0.0380, ic_half2_mean: 0.0110}
+      ic_decay: {h1: 0.0183, h2: 0.0170, h3: 0.0185, h6: 0.0162, h12: 0.0178}
+      ls_hedged: {ls_sharpe: 0.914, ls_tstat_nw: 3.41, ls_ann_return_pct: 11.56, ls_ann_vol_pct: 12.64, ls_maxdd_pct: -47.75, ls_hit_rate_pct: 64.5}
+      breadth: {turnover_d10_pct: 25.0, turnover_d1_pct: 22.3, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.330,0.664,0.692,0.843,1.050,1.107,1.166,1.226,1.305,1.287"
+      ls_raw: {ls_raw_sharpe: 0.808, ls_raw_ann_return_pct: 11.49, ls_raw_maxdd_pct: -47.05}
+      beta: {ls_beta_mean: -0.298, ls_beta_fullwindow: -0.344, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.479, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 63.0}
+      bear_bull: {ls_sharpe_bear: 1.127, ls_sharpe_bull: 0.873, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0259, raw_ls_sharpe: 0.348, n: 393}, MID: {ic: 0.0228, raw_ls_sharpe: 0.842, n: 589}, SMALL: {ic: 0.0239, raw_ls_sharpe: 0.763, n: 981}}
+      coverage: {leg_coverage_pct_full: 47.5, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 022, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "022"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.914, 3.41, 11.56, 12.64, -47.8, -36.6, 25.0, 22.3, 0.808, -0.34, 0.48]
+      tier_neutral:      [0.861, 3.31, 11.35, 13.19, -50.8, -41.7, 27.7, 24.2, 0.712, -0.39, 0.44]
+      icir_weighted:     [0.926, 3.87, 10.93, 11.81, -33.7, -28.9, 21.7, 21.8, 0.559, -0.55, 0.56]
+      buffered:          [0.830, 3.07, 9.30, 11.20, -44.5, -33.3, 13.2, 10.6, 0.711, -0.33, 0.41]
+      vol_targeted:      [0.653, 2.73, 7.67, 11.74, -47.3, -32.6, 25.0, 22.3, 0.640, -0.19, 0.40]
+      icir_weights_avg: "Size=0.015;Value=0.045;Profitability=0.134;Investment=0.045;Momentum=0.077;PctAcc=0.140;CBOperProf=0.132;ShareIss5Y=0.162;cfp=0.130;XFIN=0.120"
+    character:
+      - "XFIN was accepted on both bars (residual IC t 3.27 > 2.0; guard t -0.64 >= -2.0) while every diagnostic worsened: dIC -0.0005 (t -0.62), dSharpe -0.082 (0.996 -> 0.914), MaxDD 7.1 pts worse hedged (-40.6 -> -47.8) and 7.8 raw; raw dLS -0.41 pp/yr is also negative, so the hedge did not rescue it. The -2.0 guard admits it by design (decision ladder1_acceptance)."
+      - "It halves ShareIss5Y's family weight (0.167 -> 0.083 each in external_financing), and the rung does not separate XFIN's own effect from that dilution; residual IC 0.0069 is ladder 1's lowest (41% of its own IC; Stage 1 annual-IC correlation 0.84 with ShareIss5Y); beta -0.26 -> -0.34, raw vol 13.0 -> 14.2."
+      - "Every Stage 3 variant falls from v4 (equal_rank_decile 0.996 -> 0.914, tier_neutral 1.006 -> 0.861, icir_weighted 0.934 -> 0.926); ex-top-years Sharpe 0.61 -> 0.48, top-3 share 57 -> 63%; D10 (1.287) back below D9 (1.305); MEGA raw Sharpe 0.49 -> 0.35."
+  - version: v6
+    date: "2026-10-01"
+    git_tag: v6-add-GP  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN"
+    construction_rule: "two-level family blend (1/6 per family, equal within: Profitability/CBOperProf/GP 0.056 each; Value/cfp, Investment/PctAcc, ShareIss5Y/XFIN 0.083 each; Size, Momentum 0.167; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 21a6688ae5d1, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 023, ladder 2 rung 1 (stage2_order rank 6), base v5 (10 legs)
+      run: "023"
+      rung: 1
+      base: v5
+      bars: {resid_ic_tstat_nw: 2.7412, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: 0.4291, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0073, resid_ic_share: 0.47, paired_delta_ic_mean: -0.0003, paired_delta_ic_tstat: -0.79, paired_delta_ls_ann_pct: 0.16, raw_delta_ls_ann_pct: 0.35, spanning_alpha_ann_pct: 7.78, spanning_alpha_tstat_nw: 3.62, spanning_beta: 0.31, spanning_r2: 0.14, corr_to_composite: 0.37, delta_ls_sharpe: 0.011, maxdd_worsening_pct: 1.67}
+      beta_regime: {base_ls_beta_fullwindow: -0.344, cand_ls_beta_fullwindow: -0.323, base_ls_beta_mean: -0.298, cand_ls_beta_mean: -0.277, base_ls_raw_sharpe: 0.808, cand_ls_raw_sharpe: 0.843, base_ls_sharpe_ex_top_years: 0.479, cand_ls_sharpe_ex_top_years: 0.490}
+    baseline:                            # run 024, GROSS; LS figures hedged, raw and beta beside; equals run 023 rung 1 WITH arm to six places
+      run: "024"
+      ic: {ic_mean: 0.0242, ic_tstat_nw: 4.23, icir: 0.306, ic_half1_mean: 0.0377, ic_half2_mean: 0.0107}
+      ic_decay: {h1: 0.0181, h2: 0.0169, h3: 0.0184, h6: 0.0162, h12: 0.0177}
+      ls_hedged: {ls_sharpe: 0.925, ls_tstat_nw: 3.44, ls_ann_return_pct: 11.72, ls_ann_vol_pct: 12.66, ls_maxdd_pct: -49.42, ls_hit_rate_pct: 62.0}
+      breadth: {turnover_d10_pct: 25.2, turnover_d1_pct: 22.3, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.301,0.690,0.661,0.861,1.046,1.143,1.151,1.280,1.248,1.288"
+      ls_raw: {ls_raw_sharpe: 0.843, ls_raw_ann_return_pct: 11.85, ls_raw_maxdd_pct: -48.15}
+      beta: {ls_beta_mean: -0.277, ls_beta_fullwindow: -0.323, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.490, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 62.4}
+      bear_bull: {ls_sharpe_bear: 1.269, ls_sharpe_bull: 0.842, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0259, raw_ls_sharpe: 0.356, n: 393}, MID: {ic: 0.0221, raw_ls_sharpe: 0.856, n: 589}, SMALL: {ic: 0.0239, raw_ls_sharpe: 0.813, n: 981}}
+      coverage: {leg_coverage_pct_full: 46.5, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 025, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "025"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.925, 3.44, 11.72, 12.66, -49.4, -38.7, 25.2, 22.3, 0.843, -0.32, 0.49]
+      tier_neutral:      [0.905, 3.58, 11.66, 12.89, -47.9, -39.0, 28.0, 24.4, 0.741, -0.39, 0.51]
+      icir_weighted:     [1.026, 4.43, 12.10, 11.79, -28.1, -22.5, 21.0, 20.6, 0.639, -0.55, 0.72]
+      buffered:          [0.833, 3.07, 9.44, 11.34, -44.9, -33.5, 13.3, 10.6, 0.727, -0.32, 0.40]
+      vol_targeted:      [0.686, 2.85, 8.11, 11.82, -48.9, -34.2, 25.2, 22.3, 0.686, -0.19, 0.44]
+      icir_weights_avg: "Size=0.013;Value=0.041;Profitability=0.119;Investment=0.040;Momentum=0.070;PctAcc=0.125;CBOperProf=0.115;ShareIss5Y=0.136;cfp=0.118;XFIN=0.107;GP=0.116"
+    character:
+      - "GP was accepted on both bars (residual IC t 2.74 > 2.0, 47% of its own IC; guard t 0.43 >= -2.0) as the third profitability leg (0.056 each). Paired dIC -0.0003 (t -0.79) against spanning alpha 7.78%/yr (t 3.62, R2 0.14): both reported, not reconciled (decision ladder2_acceptance)."
+      - "The hedge subtracts 0.20 pp: raw dLS +0.35 pp/yr > hedged +0.16, as beta moves -0.344 -> -0.323 (ex ante -0.298 -> -0.277); raw Sharpe 0.808 -> 0.843, ex-top-years 0.479 -> 0.490, hedged MaxDD 1.7 pts worse (-47.8 -> -49.4); names scored on every leg 47.5 -> 46.5% (GP covers 74%)."
+      - "Stage 3 moves little from v5 except icir_weighted 0.926 -> 1.026 (MaxDD -33.7 -> -28.1, raw 0.639, beta -0.55, GP weight 0.116); equal_rank_decile 0.914 -> 0.925, tier_neutral 0.861 -> 0.905, buffered 0.830 -> 0.833, vol_targeted 0.653 -> 0.686."
+  - version: v7
+    date: "2026-10-01"
+    git_tag: v7-add-MaxRet  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+      - {name: MaxRet, family: volatility, osap_acronym: MaxRet, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN|volatility:MaxRet"
+    construction_rule: "two-level family blend (1/7 per family, equal within: Size, Momentum, MaxRet 0.143; Value/cfp, Investment/PctAcc, ShareIss5Y/XFIN 0.071 each; Profitability/CBOperProf/GP 0.048 each; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted (total) return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 43c92213ae73, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 023, ladder 2 rung 3 (stage2_order rank 8), base v6 (11 legs); opens volatility, the 7th family
+      run: "023"
+      rung: 3
+      base: v6
+      bars: {resid_ic_tstat_nw: 4.0076, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: 1.7489, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0179, resid_ic_share: 0.77, paired_delta_ic_mean: 0.0063, paired_delta_ic_tstat: 2.61, paired_delta_ls_ann_pct: 2.23, raw_delta_ls_ann_pct: -0.59, spanning_alpha_ann_pct: 4.85, spanning_alpha_tstat_nw: 1.38, spanning_beta: 0.49, spanning_r2: 0.13, corr_to_composite: 0.36, delta_ls_sharpe: 0.026, maxdd_worsening_pct: -7.75}
+      beta_regime: {base_ls_beta_fullwindow: -0.323, cand_ls_beta_fullwindow: -0.649, base_ls_beta_mean: -0.277, cand_ls_beta_mean: -0.587, base_ls_raw_sharpe: 0.843, cand_ls_raw_sharpe: 0.622, base_ls_sharpe_ex_top_years: 0.490, cand_ls_sharpe_ex_top_years: 0.623}
+    baseline:                            # run 026, GROSS; LS figures hedged, raw and beta beside; equals run 023 rung 3 WITH arm to six places
+      run: "026"
+      ic: {ic_mean: 0.0305, ic_tstat_nw: 4.49, icir: 0.316, ic_half1_mean: 0.0444, ic_half2_mean: 0.0166}
+      ic_decay: {h1: 0.0232, h2: 0.0203, h3: 0.0212, h6: 0.0194, h12: 0.0219}
+      ls_hedged: {ls_sharpe: 0.951, ls_tstat_nw: 3.74, ls_ann_return_pct: 13.95, ls_ann_vol_pct: 14.66, ls_maxdd_pct: -41.68, ls_hit_rate_pct: 62.3}
+      breadth: {turnover_d10_pct: 43.4, turnover_d1_pct: 39.4, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.332,0.487,0.806,0.995,0.994,1.158,1.151,1.146,1.330,1.270"
+      ls_raw: {ls_raw_sharpe: 0.622, ls_raw_ann_return_pct: 11.26, ls_raw_ann_vol_pct: 18.10, ls_raw_maxdd_pct: -49.25}
+      beta: {ls_beta_mean: -0.587, ls_beta_fullwindow: -0.649, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.623, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 55.0}
+      bear_bull: {ls_sharpe_bear: 0.974, ls_sharpe_bull: 1.045, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0296, raw_ls_sharpe: 0.415, n: 393}, MID: {ic: 0.0278, raw_ls_sharpe: 0.625, n: 589}, SMALL: {ic: 0.0311, raw_ls_sharpe: 0.653, n: 981}}
+      coverage: {leg_coverage_pct_full: 46.5, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 027, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "027"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.951, 3.74, 13.95, 14.66, -41.7, -36.4, 43.4, 39.4, 0.622, -0.65, 0.62]
+      tier_neutral:      [0.968, 3.91, 14.75, 15.23, -44.7, -39.2, 44.7, 40.5, 0.600, -0.71, 0.63]
+      icir_weighted:     [0.911, 3.97, 13.53, 14.85, -27.3, -24.5, 30.8, 29.5, 0.493, -0.76, 0.60]
+      buffered:          [0.928, 3.55, 12.93, 13.94, -42.8, -36.7, 24.6, 20.6, 0.614, -0.62, 0.56]
+      vol_targeted:      [0.842, 3.72, 9.81, 11.64, -32.4, -27.4, 43.4, 39.4, 0.549, -0.40, 0.60]
+      icir_weights_avg: "Size=0.013;Value=0.038;Profitability=0.106;Investment=0.037;Momentum=0.063;PctAcc=0.114;CBOperProf=0.102;ShareIss5Y=0.120;cfp=0.110;XFIN=0.096;GP=0.104;MaxRet=0.098"
+    character:
+      - "MaxRet was accepted on both bars, opening volatility at 1/7. Raw dLS -0.59 pp/yr sits beside hedged +2.23: the guard's positive delta is entirely hedge (hedge part +2.82 pp against a paired SE of about 1.3). For a new negative-beta family the guard is near non-binding, so residual IC (t 4.01; dIC +0.0063, t 2.61) is the operative gate (decision hedge_guard_negative_beta_property)."
+      - "The proxy is the universe's TOTAL return, so the hedge also credits |dbeta|*rf, about 0.6 pp of this rung's hedge part. The snapshot holds no rf series; deferred to Phase E (D7.1 beta constraint). Beta -0.32 -> -0.65 (ex ante -0.28 -> -0.59); raw Sharpe 0.843 -> 0.622; raw vol 14.0 -> 18.1; D10 turnover 25% -> 43%. Reported, never decides."
+      - "Hedged MaxDD -49.4 -> -41.7 (raw -48.2 -> -49.2); ex-top-years Sharpe 0.490 -> 0.623; top-3 share 62 -> 55%; IC 0.0242 -> 0.0305 with every tier up. Stage 3: tier_neutral 0.968 is now above equal_rank_decile 0.951; icir_weighted falls 1.026 -> 0.911 (raw 0.493, beta -0.76); buffered 0.928 holds turnover at 24.6%."
+  - version: v8
+    date: "2026-10-01"
+    git_tag: v8-add-roaq  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+      - {name: MaxRet, family: volatility, osap_acronym: MaxRet, weight: 1.0}
+      - {name: roaq, family: profitability, osap_acronym: roaq, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP,roaq|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN|volatility:MaxRet"
+    construction_rule: "two-level family blend (1/7 per family, equal within: Size, Momentum, MaxRet 0.143; Value/cfp, Investment/PctAcc, ShareIss5Y/XFIN 0.071 each; Profitability/CBOperProf/GP/roaq 0.036 each; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted (total) return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: a12e87c5fb36, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 023, ladder 2 rung 4 (stage2_order rank 9), base v7 (12 legs)
+      run: "023"
+      rung: 4
+      base: v7
+      bars: {resid_ic_tstat_nw: 3.7278, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: 1.9515, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0119, resid_ic_share: 0.57, paired_delta_ic_mean: 0.0015, paired_delta_ic_tstat: 2.66, paired_delta_ls_ann_pct: 1.23, raw_delta_ls_ann_pct: 0.72, spanning_alpha_ann_pct: 1.06, spanning_alpha_tstat_nw: 0.39, spanning_beta: 0.64, spanning_r2: 0.44, corr_to_composite: 0.66, delta_ls_sharpe: 0.016, maxdd_worsening_pct: 1.69}
+      beta_regime: {base_ls_beta_fullwindow: -0.649, cand_ls_beta_fullwindow: -0.721, base_ls_beta_mean: -0.587, cand_ls_beta_mean: -0.650, base_ls_raw_sharpe: 0.622, cand_ls_raw_sharpe: 0.613, base_ls_sharpe_ex_top_years: 0.623, cand_ls_sharpe_ex_top_years: 0.604}
+    baseline:                            # run 028, GROSS; LS figures hedged, raw and beta beside; equals run 023 rung 4 WITH arm to six places
+      run: "028"
+      ic: {ic_mean: 0.0320, ic_tstat_nw: 4.50, icir: 0.316, ic_half1_mean: 0.0460, ic_half2_mean: 0.0180}
+      ic_decay: {h1: 0.0246, h2: 0.0216, h3: 0.0224, h6: 0.0197, h12: 0.0222}
+      ls_hedged: {ls_sharpe: 0.967, ls_tstat_nw: 3.76, ls_ann_return_pct: 15.18, ls_ann_vol_pct: 15.69, ls_maxdd_pct: -43.36, ls_hit_rate_pct: 64.1}
+      breadth: {turnover_d10_pct: 44.1, turnover_d1_pct: 39.5, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.313,0.519,0.823,0.960,0.976,1.141,1.152,1.171,1.304,1.311"
+      ls_raw: {ls_raw_sharpe: 0.613, ls_raw_ann_return_pct: 11.98, ls_raw_ann_vol_pct: 19.56, ls_raw_maxdd_pct: -53.01}
+      beta: {ls_beta_mean: -0.650, ls_beta_fullwindow: -0.721, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.604, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 57.4}
+      bear_bull: {ls_sharpe_bear: 0.961, ls_sharpe_bull: 1.122, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0299, raw_ls_sharpe: 0.413, n: 393}, MID: {ic: 0.0281, raw_ls_sharpe: 0.589, n: 589}, SMALL: {ic: 0.0337, raw_ls_sharpe: 0.608, n: 981}}
+      coverage: {leg_coverage_pct_full: 45.4, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 029, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "029"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.967, 3.76, 15.18, 15.69, -43.4, -38.6, 44.1, 39.5, 0.613, -0.72, 0.60]
+      tier_neutral:      [0.947, 3.84, 15.28, 16.14, -43.5, -39.9, 45.4, 40.5, 0.568, -0.76, 0.64]
+      icir_weighted:     [0.817, 3.57, 13.41, 16.42, -30.9, -30.4, 29.0, 27.4, 0.423, -0.83, 0.52]
+      buffered:          [0.938, 3.60, 13.94, 14.86, -44.1, -38.1, 25.5, 20.9, 0.596, -0.68, 0.56]
+      vol_targeted:      [0.844, 3.71, 9.74, 11.54, -32.9, -28.7, 44.1, 39.5, 0.517, -0.42, 0.58]
+      icir_weights_avg: "Size=0.012;Value=0.036;Profitability=0.095;Investment=0.034;Momentum=0.057;PctAcc=0.104;CBOperProf=0.092;ShareIss5Y=0.108;cfp=0.102;XFIN=0.088;GP=0.092;MaxRet=0.086;roaq=0.094"
+    character:
+      - "roaq was accepted on both bars (residual IC t 3.73 > 2.0, 57% of its own IC; guard t 1.95 >= -2.0). Raw dLS +0.72 and hedged +1.23 pp/yr agree in sign; the hedge part is +0.51 (about 41%) at dbeta_mean -0.063 (decision ladder2_acceptance)."
+      - "Spanning alpha t 0.39 (1.06%/yr) at R2 0.44, corr 0.66, against residual t 3.73 and dIC +0.0015 (t 2.66): reported, not reconciled. Profitability now has 4 legs at 0.036 each; beta -0.65 -> -0.72, raw Sharpe 0.622 -> 0.613, raw vol 18.1 -> 19.6, raw MaxDD -49.2 -> -53.0."
+      - "Hedged Sharpe 0.951 -> 0.967 with MaxDD 1.7 pts worse (-41.7 -> -43.4); ex-top-years 0.623 -> 0.604. Stage 3: equal_rank_decile 0.967 is now the best variant (tier_neutral 0.947, buffered 0.938 at turnover 25.5%); icir_weighted falls 0.911 -> 0.817 (raw 0.423, beta -0.83)."
+  - version: v9
+    date: "2026-10-01"
+    git_tag: v9-add-RoE  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+      - {name: MaxRet, family: volatility, osap_acronym: MaxRet, weight: 1.0}
+      - {name: roaq, family: profitability, osap_acronym: roaq, weight: 1.0}
+      - {name: RoE, family: profitability, osap_acronym: RoE, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP,roaq,RoE|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN|volatility:MaxRet"
+    construction_rule: "two-level family blend (1/7 per family, equal within: Size, Momentum, MaxRet 0.143; Value/cfp, Investment/PctAcc, ShareIss5Y/XFIN 0.071 each; Profitability/CBOperProf/GP/roaq/RoE 0.029 each; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted (total) return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: c961f5791816, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 023, ladder 2 rung 5 (stage2_order rank 10), base v8 (13 legs); last rung of ladder 2
+      run: "023"
+      rung: 5
+      base: v8
+      bars: {resid_ic_tstat_nw: 2.4128, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: -1.2571, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0045, resid_ic_share: 0.24, paired_delta_ic_mean: 0.0002, paired_delta_ic_tstat: 1.44, paired_delta_ls_ann_pct: -0.31, raw_delta_ls_ann_pct: -0.45, raw_delta_ls_approx_t: -1.83, spanning_alpha_ann_pct: -1.00, spanning_alpha_tstat_nw: -0.33, spanning_beta: 0.55, spanning_r2: 0.39, corr_to_composite: 0.62, delta_ls_sharpe: -0.036, maxdd_worsening_pct: 0.30}
+      beta_regime: {base_ls_beta_fullwindow: -0.721, cand_ls_beta_fullwindow: -0.734, base_ls_beta_mean: -0.650, cand_ls_beta_mean: -0.663, base_ls_raw_sharpe: 0.613, cand_ls_raw_sharpe: 0.579, base_ls_sharpe_ex_top_years: 0.604, cand_ls_sharpe_ex_top_years: 0.581}
+    baseline:                            # run 030, GROSS; LS figures hedged, raw and beta beside; equals run 023 rung 5 WITH arm to six places
+      run: "030"
+      ic: {ic_mean: 0.0323, ic_tstat_nw: 4.50, icir: 0.315, ic_half1_mean: 0.0462, ic_half2_mean: 0.0183}
+      ic_decay: {h1: 0.0246, h2: 0.0216, h3: 0.0224, h6: 0.0199, h12: 0.0225}
+      ls_hedged: {ls_sharpe: 0.932, ls_tstat_nw: 3.68, ls_ann_return_pct: 14.87, ls_ann_vol_pct: 15.96, ls_maxdd_pct: -43.67, ls_hit_rate_pct: 62.3}
+      breadth: {turnover_d10_pct: 44.3, turnover_d1_pct: 39.6, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.344,0.482,0.825,0.983,0.976,1.130,1.153,1.190,1.282,1.304"
+      ls_raw: {ls_raw_sharpe: 0.579, ls_raw_ann_return_pct: 11.53, ls_raw_ann_vol_pct: 19.91, ls_raw_maxdd_pct: -54.18}
+      beta: {ls_beta_mean: -0.663, ls_beta_fullwindow: -0.734, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.581, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 57.8}
+      bear_bull: {ls_sharpe_bear: 0.934, ls_sharpe_bull: 1.070, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0303, raw_ls_sharpe: 0.398, n: 393}, MID: {ic: 0.0284, raw_ls_sharpe: 0.561, n: 589}, SMALL: {ic: 0.0337, raw_ls_sharpe: 0.566, n: 981}}
+      coverage: {leg_coverage_pct_full: 45.4, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 031, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "031"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.932, 3.68, 14.87, 15.96, -43.7, -39.0, 44.3, 39.6, 0.579, -0.73, 0.58]
+      tier_neutral:      [0.905, 3.67, 14.76, 16.31, -44.3, -40.5, 45.7, 40.5, 0.540, -0.77, 0.59]
+      icir_weighted:     [0.806, 3.55, 13.39, 16.62, -33.0, -28.3, 27.7, 26.3, 0.415, -0.85, 0.50]
+      buffered:          [0.919, 3.56, 13.84, 15.07, -43.8, -38.3, 25.8, 21.0, 0.574, -0.69, 0.58]
+      vol_targeted:      [0.777, 3.44, 8.96, 11.53, -32.9, -28.7, 44.3, 39.6, 0.456, -0.42, 0.51]
+      icir_weights_avg: "Size=0.011;Value=0.034;Profitability=0.088;Investment=0.032;Momentum=0.052;PctAcc=0.097;CBOperProf=0.085;ShareIss5Y=0.100;cfp=0.095;XFIN=0.082;GP=0.086;MaxRet=0.079;roaq=0.085;RoE=0.075"
+    character:
+      - "RoE was accepted on both bars (residual IC t 2.41 > 2.0; guard t -1.26 >= -2.0) while every LS diagnostic worsened: dSharpe -0.036 (0.967 -> 0.932); spanning alpha -1.00%/yr (t -0.33); raw dLS -0.45 pp/yr, approximate raw t -1.83, the closest to -2.0 in either ladder. Raw Sharpe, ex-top-years, bear, bull and hit rate all fell. The -2.0 guard admits it by design (decision ladder2_acceptance)."
+      - "Residual share 0.24 is ladder 2's low (residual IC 0.0045 of its own 0.0192); dIC +0.0002 (t 1.44). Profitability now has 5 legs at 1/35 (0.029) each. Beta -0.721 -> -0.734; raw Sharpe 0.613 -> 0.579; ex-top-years 0.604 -> 0.581; bear 0.961 -> 0.934, bull 1.122 -> 1.070; hit 64.1 -> 62.3%."
+      - "Every Stage 3 variant falls from v8: equal_rank_decile 0.967 -> 0.932, tier_neutral 0.947 -> 0.905, buffered 0.938 -> 0.919, icir_weighted 0.817 -> 0.806 (raw 0.415, beta -0.85), vol_targeted 0.844 -> 0.777. Ladder 2 closes with v5 -> v9: IC 0.0245 -> 0.0323, hedged Sharpe 0.914 -> 0.932, beta -0.34 -> -0.73, raw Sharpe 0.808 -> 0.579."
+  - version: v10
+    date: "2026-10-01"
+    git_tag: v10-add-IdioVol3F  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+      - {name: MaxRet, family: volatility, osap_acronym: MaxRet, weight: 1.0}
+      - {name: roaq, family: profitability, osap_acronym: roaq, weight: 1.0}
+      - {name: RoE, family: profitability, osap_acronym: RoE, weight: 1.0}
+      - {name: IdioVol3F, family: volatility, osap_acronym: IdioVol3F, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP,roaq,RoE|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN|volatility:MaxRet,IdioVol3F"
+    construction_rule: "two-level family blend (1/7 per family, equal within: Size, Momentum 0.143; Value/cfp, Investment/PctAcc, ShareIss5Y/XFIN, MaxRet/IdioVol3F 0.071 each; Profitability/CBOperProf/GP/roaq/RoE 0.029 each; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted (total) return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 1b4195ff18b4, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 032, ladder 3 rung 2 (stage2_order rank 12), base v9 (14 legs)
+      run: "032"
+      rung: 2
+      base: v9
+      bars: {resid_ic_tstat_nw: 2.030731, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: 0.8872, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0065, resid_ic_share: 0.28, resid_ic_n: 269, paired_delta_ic_mean: 0.0003, paired_delta_ic_tstat: 0.81, paired_delta_ls_ann_pct: 0.38, raw_delta_ls_ann_pct: 0.41, raw_delta_ls_approx_t: 0.95, spanning_alpha_ann_pct: -2.87, spanning_alpha_tstat_nw: -0.85, spanning_beta: 0.86, spanning_r2: 0.51, corr_to_composite: 0.72, delta_ls_sharpe: -0.012, maxdd_worsening_pct: 2.11}
+      beta_regime: {base_ls_beta_fullwindow: -0.734, cand_ls_beta_fullwindow: -0.752, base_ls_beta_mean: -0.663, cand_ls_beta_mean: -0.680, base_ls_raw_sharpe: 0.579, cand_ls_raw_sharpe: 0.578, base_ls_sharpe_ex_top_years: 0.581, cand_ls_sharpe_ex_top_years: 0.575}
+    baseline:                            # run 033, GROSS; LS figures hedged, raw and beta beside; equals run 032 rung 2 WITH arm to six places
+      run: "033"
+      ic: {ic_mean: 0.0326, ic_tstat_nw: 4.48, icir: 0.312, ic_half1_mean: 0.0457, ic_half2_mean: 0.0195}
+      ic_decay: {h1: 0.0251, h2: 0.0225, h3: 0.0235, h6: 0.0206, h12: 0.0228}
+      ls_hedged: {ls_sharpe: 0.919, ls_tstat_nw: 3.61, ls_ann_return_pct: 15.25, ls_ann_vol_pct: 16.59, ls_maxdd_pct: -45.78, ls_hit_rate_pct: 63.4}
+      breadth: {turnover_d10_pct: 39.8, turnover_d1_pct: 35.4, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.272,0.560,0.813,0.936,1.037,1.125,1.130,1.233,1.296,1.267"
+      ls_raw: {ls_raw_sharpe: 0.578, ls_raw_ann_return_pct: 11.94, ls_raw_ann_vol_pct: 20.64, ls_raw_maxdd_pct: -54.64}
+      beta: {ls_beta_mean: -0.680, ls_beta_fullwindow: -0.752, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.575, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 58.2}
+      bear_bull: {ls_sharpe_bear: 0.842, ls_sharpe_bull: 1.093, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0305, raw_ls_sharpe: 0.389, n: 393}, MID: {ic: 0.0292, raw_ls_sharpe: 0.540, n: 589}, SMALL: {ic: 0.0338, raw_ls_sharpe: 0.531, n: 981}}
+      coverage: {leg_coverage_pct_full: 45.4, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 034, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "034"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.919, 3.61, 15.25, 16.59, -45.8, -40.6, 39.8, 35.4, 0.578, -0.75, 0.57]
+      tier_neutral:      [0.874, 3.59, 14.69, 16.81, -46.9, -43.0, 41.0, 36.5, 0.514, -0.79, 0.57]
+      icir_weighted:     [0.763, 3.42, 13.62, 17.86, -35.6, -33.5, 31.3, 29.3, 0.361, -0.93, 0.47]
+      buffered:          [0.899, 3.52, 13.89, 15.45, -44.0, -37.8, 22.0, 17.7, 0.559, -0.71, 0.57]
+      vol_targeted:      [0.794, 3.50, 9.29, 11.69, -33.3, -28.9, 39.8, 35.4, 0.484, -0.42, 0.51]
+      icir_weights_avg: "Size=0.011;Value=0.033;Profitability=0.081;Investment=0.030;Momentum=0.048;PctAcc=0.091;CBOperProf=0.079;ShareIss5Y=0.091;cfp=0.090;XFIN=0.076;GP=0.080;MaxRet=0.072;roaq=0.078;RoE=0.069;IdioVol3F=0.072"
+    character:
+      - "IdioVol3F is the thinnest pass in three ladders: residual IC t 2.030731 > 2.0 (margin 0.031; residual IC 0.0065, 28% of its own 0.0229), guard t 0.89 >= -2.0. It joins MaxRet at Stage 1 annual-IC corr 0.942 (20/23 years same sign); volatility now has 2 legs at 1/14 (0.071) each. The residual runs over 269 months (FF3 start 1999-07) against the guard's 276."
+      - "Diagnostics (never bars): dSharpe -0.012 (0.932 -> 0.919), MaxDD 2.11 pts worse (-43.7 -> -45.8), dIC +0.0003 (t 0.81), spanning alpha -2.87%/yr (t -0.85, R2 0.51); raw dLS +0.41 and hedged +0.38 pp/yr agree in sign; beta -0.734 -> -0.752; raw Sharpe 0.579 -> 0.578; ex-top-years 0.581 -> 0.575; bear 0.934 -> 0.842, bull 1.070 -> 1.093. Composite D10 turnover falls 44.3 -> 39.8% (D1 39.6 -> 35.4) as MaxRet's weight halves."
+      - "Stage 3 from v9: equal_rank_decile 0.932 -> 0.919, tier_neutral 0.905 -> 0.874, buffered 0.919 -> 0.899 at turnover 22.0%, icir_weighted 0.806 -> 0.763 (raw 0.361, beta -0.93); only vol_targeted rises (0.777 -> 0.794)."
+  - version: v11
+    date: "2026-10-01"
+    git_tag: v11-add-STreversal  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+      - {name: MaxRet, family: volatility, osap_acronym: MaxRet, weight: 1.0}
+      - {name: roaq, family: profitability, osap_acronym: roaq, weight: 1.0}
+      - {name: RoE, family: profitability, osap_acronym: RoE, weight: 1.0}
+      - {name: IdioVol3F, family: volatility, osap_acronym: IdioVol3F, weight: 1.0}
+      - {name: STreversal, family: short_term_reversal, osap_acronym: STreversal, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP,roaq,RoE|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN|volatility:MaxRet,IdioVol3F|short_term_reversal:STreversal"
+    construction_rule: "two-level family blend (1/8 per family, equal within: Size, Momentum, STreversal 0.125; Value/cfp, Investment/PctAcc, ShareIss5Y/XFIN, MaxRet/IdioVol3F 0.0625 each; Profitability/CBOperProf/GP/roaq/RoE 0.025 each; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted (total) return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 335b06e3d608, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 032, ladder 3 rung 5 (stage2_order rank 15), base v10 (15 legs); last rung of ladder 3
+      run: "032"
+      rung: 5
+      base: v10
+      bars: {resid_ic_tstat_nw: 3.8089, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: -0.5362, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0153, resid_ic_share: 1.06, paired_delta_ic_mean: 0.0029, paired_delta_ic_tstat: 1.50, paired_delta_ls_ann_pct: -0.64, raw_delta_ls_ann_pct: 1.09, raw_delta_ls_approx_t: 0.91, hedge_part_pp: -1.73, spanning_alpha_ann_pct: -1.88, spanning_alpha_tstat_nw: -0.48, spanning_beta: 0.09, spanning_r2: 0.008, corr_to_composite: 0.09, delta_ls_sharpe: 0.023, maxdd_worsening_pct: -6.25}
+      beta_regime: {base_ls_beta_fullwindow: -0.752, cand_ls_beta_fullwindow: -0.512, base_ls_beta_mean: -0.680, cand_ls_beta_mean: -0.480, base_ls_raw_sharpe: 0.578, cand_ls_raw_sharpe: 0.737, base_ls_sharpe_ex_top_years: 0.575, cand_ls_sharpe_ex_top_years: 0.565}
+    baseline:                            # run 035, GROSS; LS figures hedged, raw and beta beside; equals run 032 rung 5 WITH arm to six places
+      run: "035"
+      ic: {ic_mean: 0.0355, ic_tstat_nw: 5.36, icir: 0.381, ic_half1_mean: 0.0475, ic_half2_mean: 0.0236}
+      ic_decay: {h1: 0.0235, h2: 0.0180, h3: 0.0209, h6: 0.0181, h12: 0.0232}
+      ls_hedged: {ls_sharpe: 0.942, ls_tstat_nw: 3.70, ls_ann_return_pct: 14.61, ls_ann_vol_pct: 15.51, ls_maxdd_pct: -39.53, ls_hit_rate_pct: 59.4}
+      breadth: {turnover_d10_pct: 59.1, turnover_d1_pct: 59.3, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.312,0.562,0.741,0.861,0.933,1.040,1.178,1.255,1.390,1.398"
+      ls_raw: {ls_raw_sharpe: 0.737, ls_raw_ann_return_pct: 13.03, ls_raw_ann_vol_pct: 17.67, ls_raw_maxdd_pct: -41.39}
+      beta: {ls_beta_mean: -0.480, ls_beta_fullwindow: -0.512, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.565, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 58.5}
+      bear_bull: {ls_sharpe_bear: 1.085, ls_sharpe_bull: 1.064, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0322, raw_ls_sharpe: 0.427, n: 393}, MID: {ic: 0.0304, raw_ls_sharpe: 0.592, n: 589}, SMALL: {ic: 0.0379, raw_ls_sharpe: 0.782, n: 981}}
+      coverage: {leg_coverage_pct_full: 45.4, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 036, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "036"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.942, 3.70, 14.61, 15.51, -39.5, -36.6, 59.1, 59.3, 0.737, -0.51, 0.57]
+      tier_neutral:      [0.868, 3.50, 13.61, 15.67, -41.9, -40.6, 60.8, 60.1, 0.641, -0.55, 0.52]
+      icir_weighted:     [0.787, 3.60, 13.11, 16.65, -35.1, -32.7, 38.6, 37.9, 0.367, -0.91, 0.51]
+      buffered:          [0.907, 3.55, 13.67, 15.08, -37.7, -35.1, 40.1, 38.2, 0.704, -0.52, 0.53]
+      vol_targeted:      [0.827, 3.65, 10.24, 12.39, -30.7, -27.8, 59.1, 59.3, 0.662, -0.30, 0.55]
+      icir_weights_avg: "Size=0.010;Value=0.030;Profitability=0.076;Investment=0.029;Momentum=0.045;PctAcc=0.084;CBOperProf=0.074;ShareIss5Y=0.084;cfp=0.084;XFIN=0.072;GP=0.073;MaxRet=0.067;roaq=0.072;RoE=0.065;IdioVol3F=0.067;STreversal=0.065"
+    character:
+      - "STreversal opens short_term_reversal, the eighth family (under families_max 9), at 1/8 with Size and Momentum; profitability legs fall to 0.025. Bars: residual IC t 3.81 > 2.0, guard t -0.54 >= -2.0. Residual share 1.06 (residual IC 0.0153 above its own 0.0145) was audited clean (alpha_review 2026-10-01T09:05:04Z, clear_to_apply): the projection removes negatively loaded legs."
+      - "Raw dLS +1.09 vs hedged -0.64 pp/yr (hedge part -1.73 pp at dbeta_mean +0.20): MaxRet's run-023 split in reverse (decision hedge_guard_negative_beta_property). Composite beta -0.75 -> -0.51 and raw Sharpe 0.58 -> 0.74: the raw-return gain is beta unwinding, not alpha. IC NW t 4.48 -> 5.36 and ICIR 0.312 -> 0.381 are independent of the hedge."
+      - "D10 turnover 39.8 -> 59.1% (no cost charged); ex-top-years Sharpe 0.575 -> 0.565; hit rate 63.4 -> 59.4%; hedged MaxDD -45.8 -> -39.5. Stage 3 from v10: equal_rank_decile 0.919 -> 0.942, buffered 0.899 -> 0.907 (turnover 40.1%), vol_targeted 0.794 -> 0.827, icir_weighted 0.763 -> 0.787, tier_neutral 0.874 -> 0.868."
+  - version: v12
+    date: "2026-10-01"
+    git_tag: v12-add-zerotrade6M  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+      - {name: MaxRet, family: volatility, osap_acronym: MaxRet, weight: 1.0}
+      - {name: roaq, family: profitability, osap_acronym: roaq, weight: 1.0}
+      - {name: RoE, family: profitability, osap_acronym: RoE, weight: 1.0}
+      - {name: IdioVol3F, family: volatility, osap_acronym: IdioVol3F, weight: 1.0}
+      - {name: STreversal, family: short_term_reversal, osap_acronym: STreversal, weight: 1.0}
+      - {name: zerotrade6M, family: liquidity, osap_acronym: zerotrade6M, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP,roaq,RoE|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN|volatility:MaxRet,IdioVol3F|short_term_reversal:STreversal|liquidity:zerotrade6M"
+    construction_rule: "two-level family blend (1/9 per family, equal within: Size, Momentum, STreversal, zerotrade6M 0.111; Value/cfp, Investment/PctAcc, ShareIss5Y/XFIN, MaxRet/IdioVol3F 0.0556 each; Profitability/CBOperProf/GP/roaq/RoE 0.0222 each; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted (total) return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 612e59349f40, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 037, ladder 4 rung 1 (stage2_order rank 16), base v11 (16 legs)
+      run: "037"
+      rung: 1
+      base: v11
+      bars: {resid_ic_tstat_nw: 2.6865, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: 1.7206, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0099, resid_ic_share: 0.53, paired_delta_ic_mean: 0.0018, paired_delta_ic_tstat: 0.99, paired_delta_ls_ann_pct: 1.55, raw_delta_ls_ann_pct: 0.64, raw_delta_ls_approx_t: 0.71, hedge_part_pp: 0.90, spanning_alpha_ann_pct: 2.16, spanning_alpha_tstat_nw: 0.76, spanning_beta: 0.46, spanning_r2: 0.234, corr_to_composite: 0.48, delta_ls_sharpe: 0.042, maxdd_worsening_pct: 1.58}
+      beta_regime: {base_ls_beta_fullwindow: -0.512, cand_ls_beta_fullwindow: -0.635, base_ls_beta_mean: -0.480, cand_ls_beta_mean: -0.599, base_ls_raw_sharpe: 0.737, cand_ls_raw_sharpe: 0.708, base_ls_sharpe_ex_top_years: 0.565, cand_ls_sharpe_ex_top_years: 0.646}
+    baseline:                            # run 038, GROSS; LS figures hedged, raw and beta beside; equals run 037 rung 1 WITH arm to six places
+      run: "038"
+      ic: {ic_mean: 0.0373, ic_tstat_nw: 5.15, icir: 0.355, ic_half1_mean: 0.0467, ic_half2_mean: 0.0279}
+      ic_decay: {h1: 0.0265, h2: 0.0215, h3: 0.0238, h6: 0.0210, h12: 0.0249}
+      ls_hedged: {ls_sharpe: 0.985, ls_tstat_nw: 3.85, ls_ann_return_pct: 16.16, ls_ann_vol_pct: 16.41, ls_maxdd_pct: -41.11, ls_hit_rate_pct: 64.9}
+      breadth: {turnover_d10_pct: 56.8, turnover_d1_pct: 52.6, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.312,0.629,0.753,0.829,1.000,1.049,1.138,1.188,1.320,1.451"
+      ls_raw: {ls_raw_sharpe: 0.708, ls_raw_ann_return_pct: 13.67, ls_raw_ann_vol_pct: 19.29, ls_raw_maxdd_pct: -44.96}
+      beta: {ls_beta_mean: -0.599, ls_beta_fullwindow: -0.635, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.646, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 54.1}
+      bear_bull: {ls_sharpe_bear: 0.925, ls_sharpe_bull: 1.229, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0318, raw_ls_sharpe: 0.256, n: 393}, MID: {ic: 0.0332, raw_ls_sharpe: 0.602, n: 589}, SMALL: {ic: 0.0396, raw_ls_sharpe: 0.780, n: 981}}
+      coverage: {leg_coverage_pct_full: 45.4, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 039, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "039"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.985, 3.85, 16.16, 16.41, -41.1, -38.9, 56.8, 52.6, 0.708, -0.63, 0.65]
+      tier_neutral:      [0.853, 3.50, 14.55, 17.05, -43.8, -41.4, 58.4, 54.4, 0.559, -0.71, 0.53]
+      icir_weighted:     [0.790, 3.59, 13.51, 17.11, -35.6, -32.6, 37.2, 35.7, 0.355, -0.95, 0.53]
+      buffered:          [0.957, 3.77, 15.08, 15.76, -40.9, -38.2, 36.8, 31.0, 0.656, -0.65, 0.64]
+      vol_targeted:      [0.900, 3.87, 10.95, 12.16, -29.3, -28.5, 56.8, 52.6, 0.642, -0.37, 0.62]
+      icir_weights_avg: "Size=0.010;Value=0.029;Profitability=0.071;Investment=0.027;Momentum=0.042;PctAcc=0.080;CBOperProf=0.070;ShareIss5Y=0.078;cfp=0.080;XFIN=0.067;GP=0.069;MaxRet=0.062;roaq=0.067;RoE=0.060;IdioVol3F=0.062;STreversal=0.061;zerotrade6M=0.064"
+    character:
+      - "zerotrade6M opens liquidity, the ninth and last family (families_max 9 reached; ranks 21-24 all sit in existing families, so stop-and-ask 7 cannot be reached), at 1/9 with Size, Momentum and STreversal; profitability legs fall to 0.022. Bars: residual IC t 2.69 > 2.0 (share 0.53), guard t 1.72 >= -2.0; residual t is the operative gate (decision hedge_guard_negative_beta_property)."
+      - "Raw dLS +0.64 and hedged +1.55 pp/yr agree in sign (hedge part +0.90, 59%), so MaxRet's sign flip does not recur; but the hedged Sharpe gain is hedge-carried: hedged 0.942 -> 0.985 while raw 0.737 -> 0.708, raw vol 17.7 -> 19.3%, raw MaxDD -41.4 -> -45.0, beta -0.51 -> -0.63."
+      - "MEGA tier LS Sharpe 0.43 -> 0.26 (the largest tier move so far); bear/bull 1.09/1.06 -> 0.93/1.23; ICIR 0.381 -> 0.355 (IC std 0.093 -> 0.105); ex-top-years 0.565 -> 0.646; hit 59.4 -> 64.9%. Stage 3 from v11: equal_rank_decile 0.942 -> 0.985, buffered 0.907 -> 0.957 (turnover 36.8%), vol_targeted 0.827 -> 0.900, icir_weighted 0.787 -> 0.790, tier_neutral 0.868 -> 0.853 (the only variant below v11)."
+  - version: v13
+    date: "2026-10-01"
+    git_tag: v13-add-VolumeTrend  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+      - {name: MaxRet, family: volatility, osap_acronym: MaxRet, weight: 1.0}
+      - {name: roaq, family: profitability, osap_acronym: roaq, weight: 1.0}
+      - {name: RoE, family: profitability, osap_acronym: RoE, weight: 1.0}
+      - {name: IdioVol3F, family: volatility, osap_acronym: IdioVol3F, weight: 1.0}
+      - {name: STreversal, family: short_term_reversal, osap_acronym: STreversal, weight: 1.0}
+      - {name: zerotrade6M, family: liquidity, osap_acronym: zerotrade6M, weight: 1.0}
+      - {name: VolumeTrend, family: liquidity, osap_acronym: VolumeTrend, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP,roaq,RoE|investment:Investment,PctAcc|momentum:Momentum|external_financing:ShareIss5Y,XFIN|volatility:MaxRet,IdioVol3F|short_term_reversal:STreversal|liquidity:zerotrade6M,VolumeTrend"
+    construction_rule: "two-level family blend (1/9 per family, equal within: Size, Momentum, STreversal 0.111; Value/cfp, Investment/PctAcc, ShareIss5Y/XFIN, MaxRet/IdioVol3F, zerotrade6M/VolumeTrend 0.0556 each; Profitability/CBOperProf/GP/roaq/RoE 0.0222 each; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted (total) return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: fa17bd1cd37e, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 037, ladder 4 rung 2 (stage2_order rank 17), base v12 (17 legs)
+      run: "037"
+      rung: 2
+      base: v12
+      bars: {resid_ic_tstat_nw: 2.0436, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: -0.0866, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0047, resid_ic_share: 0.42, resid_ic_n: 228, paired_delta_ic_mean: -0.0001, paired_delta_ic_tstat: -0.19, paired_delta_ls_ann_pct: -0.03, raw_delta_ls_ann_pct: 0.18, raw_delta_ls_approx_t: 0.47, hedge_part_pp: -0.21, spanning_alpha_ann_pct: 1.16, spanning_alpha_tstat_nw: 0.67, spanning_beta: 0.34, spanning_r2: 0.318, corr_to_composite: 0.56, delta_ls_sharpe: -0.006, maxdd_worsening_pct: 0.50}
+      beta_regime: {base_ls_beta_fullwindow: -0.635, cand_ls_beta_fullwindow: -0.619, base_ls_beta_mean: -0.599, cand_ls_beta_mean: -0.589, base_ls_raw_sharpe: 0.708, cand_ls_raw_sharpe: 0.719, base_ls_sharpe_ex_top_years: 0.646, cand_ls_sharpe_ex_top_years: 0.635}
+    baseline:                            # run 040, GROSS; LS figures hedged, raw and beta beside; equals run 037 rung 2 WITH arm to six places
+      run: "040"
+      ic: {ic_mean: 0.0372, ic_tstat_nw: 5.24, icir: 0.362, ic_half1_mean: 0.0467, ic_half2_mean: 0.0277}
+      ic_decay: {h1: 0.0263, h2: 0.0214, h3: 0.0236, h6: 0.0209, h12: 0.0250}
+      ls_hedged: {ls_sharpe: 0.979, ls_tstat_nw: 3.85, ls_ann_return_pct: 16.13, ls_ann_vol_pct: 16.48, ls_maxdd_pct: -41.60, ls_hit_rate_pct: 64.5}
+      breadth: {turnover_d10_pct: 56.6, turnover_d1_pct: 53.2, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.268,0.621,0.779,0.846,1.000,1.088,1.117,1.190,1.338,1.422"
+      ls_raw: {ls_raw_sharpe: 0.719, ls_raw_ann_return_pct: 13.85, ls_raw_ann_vol_pct: 19.27, ls_raw_maxdd_pct: -45.59}
+      beta: {ls_beta_mean: -0.589, ls_beta_fullwindow: -0.619, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.635, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 54.4}
+      bear_bull: {ls_sharpe_bear: 0.962, ls_sharpe_bull: 1.204, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0323, raw_ls_sharpe: 0.251, n: 393}, MID: {ic: 0.0336, raw_ls_sharpe: 0.611, n: 589}, SMALL: {ic: 0.0388, raw_ls_sharpe: 0.787, n: 981}}
+      coverage: {leg_coverage_pct_full: 45.4, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 041, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "041"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.979, 3.85, 16.13, 16.48, -41.6, -39.3, 56.6, 53.2, 0.719, -0.62, 0.63]
+      tier_neutral:      [0.826, 3.35, 14.11, 17.09, -46.5, -43.6, 58.0, 54.6, 0.563, -0.67, 0.49]
+      icir_weighted:     [0.800, 3.68, 13.68, 17.10, -33.1, -29.2, 35.6, 34.7, 0.367, -0.95, 0.54]
+      buffered:          [0.945, 3.73, 14.89, 15.77, -42.8, -39.0, 36.7, 31.6, 0.667, -0.63, 0.62]
+      vol_targeted:      [0.909, 3.95, 11.02, 12.13, -30.1, -28.9, 56.6, 53.2, 0.666, -0.36, 0.63]
+      icir_weights_avg: "Size=0.009;Value=0.029;Profitability=0.066;Investment=0.026;Momentum=0.039;PctAcc=0.077;CBOperProf=0.066;ShareIss5Y=0.071;cfp=0.077;XFIN=0.062;GP=0.065;MaxRet=0.058;roaq=0.063;RoE=0.057;IdioVol3F=0.057;STreversal=0.058;zerotrade6M=0.058;VolumeTrend=0.063"
+    character:
+      - "VolumeTrend is the second liquidity leg: it dilutes zerotrade6M to 1/18 and leaves the other eight families unchanged. Bars: residual IC t 2.0436 > 2.0, a margin of 0.0436, the second-thinnest pass after IdioVol3F (0.0307); residual IC 0.0047 (share 0.42) on 228 months, as VolumeTrend is scored from 2002-12 only."
+      - "Guard t -0.09 and dIC -0.0001 (t -0.19): the RoE / XFIN pattern, admitted on residual information while the blend barely moves. Hedged Sharpe 0.985 -> 0.979, 16.16 -> 16.13%/yr, MaxDD -41.1 -> -41.6; raw Sharpe 0.708 -> 0.719, beta -0.635 -> -0.619; raw dLS +0.18 vs hedged -0.03 pp/yr, both negligible."
+      - "Ex-top-years 0.646 -> 0.635; bear/bull 0.925/1.229 -> 0.962/1.204; IC NW t 5.15 -> 5.24. Stage 3 from v12: equal_rank_decile 0.985 -> 0.979, buffered 0.957 -> 0.945 (turnover 36.7%), vol_targeted 0.900 -> 0.909, icir_weighted 0.790 -> 0.800, tier_neutral 0.853 -> 0.826 (MaxDD -46.5)."
+  - version: v14
+    date: "2026-10-01"
+    git_tag: v14-add-TrendFactor  # owed; created by the coordinator after the commit
+    legs:
+      - {name: Size, family: size, osap_acronym: Size, weight: 1.0}
+      - {name: Value, family: value, osap_acronym: BM, weight: 1.0}
+      - {name: Profitability, family: profitability, osap_acronym: OperProf, weight: 1.0}
+      - {name: Investment, family: investment, osap_acronym: AssetGrowth, weight: 1.0}
+      - {name: Momentum, family: momentum, osap_acronym: Mom12m, weight: 1.0}
+      - {name: PctAcc, family: investment, osap_acronym: PctAcc, weight: 1.0}
+      - {name: CBOperProf, family: profitability, osap_acronym: CBOperProf, weight: 1.0}
+      - {name: ShareIss5Y, family: external_financing, osap_acronym: ShareIss5Y, weight: 1.0}
+      - {name: cfp, family: value, osap_acronym: cfp, weight: 1.0}
+      - {name: XFIN, family: external_financing, osap_acronym: XFIN, weight: 1.0}
+      - {name: GP, family: profitability, osap_acronym: GP, weight: 1.0}
+      - {name: MaxRet, family: volatility, osap_acronym: MaxRet, weight: 1.0}
+      - {name: roaq, family: profitability, osap_acronym: roaq, weight: 1.0}
+      - {name: RoE, family: profitability, osap_acronym: RoE, weight: 1.0}
+      - {name: IdioVol3F, family: volatility, osap_acronym: IdioVol3F, weight: 1.0}
+      - {name: STreversal, family: short_term_reversal, osap_acronym: STreversal, weight: 1.0}
+      - {name: zerotrade6M, family: liquidity, osap_acronym: zerotrade6M, weight: 1.0}
+      - {name: VolumeTrend, family: liquidity, osap_acronym: VolumeTrend, weight: 1.0}
+      - {name: TrendFactor, family: momentum, osap_acronym: TrendFactor, weight: 1.0}
+    families: "size:Size|value:Value,cfp|profitability:Profitability,CBOperProf,GP,roaq,RoE|investment:Investment,PctAcc|momentum:Momentum,TrendFactor|external_financing:ShareIss5Y,XFIN|volatility:MaxRet,IdioVol3F|short_term_reversal:STreversal|liquidity:zerotrade6M,VolumeTrend"
+    construction_rule: "two-level family blend (1/9 per family, equal within: Size, STreversal 0.111; Value/cfp, Investment/PctAcc, Momentum/TrendFactor, ShareIss5Y/XFIN, MaxRet/IdioVol3F, zerotrade6M/VolumeTrend 0.0556 each; Profitability/CBOperProf/GP/roaq/RoE 0.0222 each; renormalised over available members) of within-sector percentile ranks (fallback cross-section if <10 names); D10-D1 equal-weight, hedged by ex-ante 36m beta to the universe cap-weighted (total) return"
+    stamps: {harness_sha: 73a95d352942, config_sha: 0d88328d5b10, composite_sha: 7fe6f001e708, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8}
+    window: {eval_start: "1999-01-01", eval_end: "2021-12-31", include_holdout: false}
+    ratchet:                             # run 037, ladder 4 rung 5 (stage2_order rank 20), base v13 (18 legs = v11 + zerotrade6M + VolumeTrend); last rung of ladder 4
+      run: "037"
+      rung: 5
+      base: v13
+      bars: {resid_ic_tstat_nw: 2.1409, resid_ic_bound: "> 2.0", paired_delta_ls_tstat: -0.0051, guard_bound: ">= -2.0"}
+      diagnostics: {resid_ic_mean: 0.0078, resid_ic_share: 0.46, resid_ic_n: 228, paired_delta_ic_mean: 0.0017, paired_delta_ic_tstat: 1.36, paired_delta_ls_ann_pct: -0.004, raw_delta_ls_ann_pct: 0.77, raw_delta_ls_approx_t: 1.06, hedge_part_pp: -0.77, spanning_alpha_ann_pct: 10.44, spanning_alpha_tstat_nw: 1.77, spanning_beta: -0.13, spanning_r2: 0.010, corr_to_composite: -0.10, delta_ls_sharpe: 0.004, maxdd_worsening_pct: 1.61}
+      beta_regime: {base_ls_beta_fullwindow: -0.619, cand_ls_beta_fullwindow: -0.560, base_ls_beta_mean: -0.589, cand_ls_beta_mean: -0.544, base_ls_raw_sharpe: 0.719, cand_ls_raw_sharpe: 0.773, base_ls_sharpe_ex_top_years: 0.635, cand_ls_sharpe_ex_top_years: 0.650}
+    baseline:                            # run 042, GROSS; LS figures hedged, raw and beta beside; equals run 037 rung 5 WITH arm to six places
+      run: "042"
+      ic: {ic_mean: 0.0389, ic_tstat_nw: 5.68, icir: 0.387, ic_half1_mean: 0.0498, ic_half2_mean: 0.0281}
+      ic_decay: {h1: 0.0269, h2: 0.0226, h3: 0.0247, h6: 0.0197, h12: 0.0234}
+      ls_hedged: {ls_sharpe: 0.983, ls_tstat_nw: 3.91, ls_ann_return_pct: 16.12, ls_ann_vol_pct: 16.41, ls_maxdd_pct: -43.21, ls_hit_rate_pct: 63.8}
+      breadth: {turnover_d10_pct: 58.1, turnover_d1_pct: 54.4, coverage_pct: 100.0, avg_names_per_decile: 196.5, n_months: 276}
+      decile_avg_ret_pct: "0.275,0.539,0.757,0.802,1.006,1.061,1.132,1.249,1.355,1.493"
+      ls_raw: {ls_raw_sharpe: 0.773, ls_raw_ann_return_pct: 14.62, ls_raw_ann_vol_pct: 18.90, ls_raw_maxdd_pct: -45.20}
+      beta: {ls_beta_mean: -0.544, ls_beta_fullwindow: -0.560, ls_hedged_months: 264}
+      ex_regime: {ls_sharpe_ex_top_years: 0.650, ls_top_years: "2000,2001,2021", ls_top_years_share_pct: 54.0}
+      bear_bull: {ls_sharpe_bear: 1.219, ls_sharpe_bull: 1.115, n_bear_months: 64, n_bull_months: 200}
+      tiers: {MEGA: {ic: 0.0335, raw_ls_sharpe: 0.284, n: 393}, MID: {ic: 0.0348, raw_ls_sharpe: 0.637, n: 589}, SMALL: {ic: 0.0412, raw_ls_sharpe: 0.905, n: 981}}
+      coverage: {leg_coverage_pct_full: 45.4, leg_coverage_worst: "f_shareiss5y 62.6%", delisting_adjusted_pct: 0.44}
+    construction:                        # run 043, Stage 3, GROSS, hedged; raw Sharpe and full-window beta beside; never a gate
+      run: "043"
+      columns: [sharpe, ls_t_nw, ann_ret_pct, vol_pct, maxdd_pct, worst_12m_pct, turnover_long_pct, turnover_short_pct, raw_sharpe, beta_fullwindow, sharpe_ex_top_years]
+      equal_rank_decile: [0.983, 3.91, 16.12, 16.41, -43.2, -41.4, 58.1, 54.4, 0.773, -0.56, 0.65]
+      tier_neutral:      [0.858, 3.55, 14.59, 17.00, -44.0, -41.0, 59.5, 55.7, 0.617, -0.64, 0.54]
+      icir_weighted:     [0.902, 4.20, 15.54, 17.23, -33.1, -27.7, 39.1, 37.7, 0.464, -0.93, 0.64]
+      buffered:          [0.954, 3.81, 15.01, 15.73, -42.0, -38.6, 38.5, 32.6, 0.720, -0.57, 0.65]
+      vol_targeted:      [0.901, 3.95, 10.94, 12.14, -30.6, -29.2, 58.1, 54.4, 0.711, -0.31, 0.61]
+      icir_weights_avg: "Size=0.009;Value=0.027;Profitability=0.063;Investment=0.025;Momentum=0.037;PctAcc=0.073;CBOperProf=0.063;ShareIss5Y=0.066;cfp=0.072;XFIN=0.059;GP=0.060;MaxRet=0.055;roaq=0.060;RoE=0.054;IdioVol3F=0.054;STreversal=0.053;zerotrade6M=0.056;VolumeTrend=0.059;TrendFactor=0.056"
+    character:
+      - "TrendFactor is the first momentum addition (Momentum, TrendFactor at 1/18 each), from rung 5 whose base was v13 = v11 + the earlier ladder-4 passers zerotrade6M and VolumeTrend. Bars: residual IC t 2.14 > 2.0 (share 0.46, 228 months from 2002-12), guard t -0.005; Stage 1 annual IC negatively correlated with every leg (-0.09 to -0.37), spanning R2 0.010."
+      - "Raw dLS +0.77 vs hedged -0.004 pp/yr: hedge part -0.77 at dbeta_mean +0.045, STreversal's pattern; the implied ~17% market mean is partly the cov(beta_t, m_t) regime-lag term (identity in verification hedge_gap_check_before_phase_d; decision hedge_guard_negative_beta_property). Beta -0.62 -> -0.56, raw Sharpe 0.719 -> 0.773, bear/bull 0.962/1.204 -> 1.219/1.115; hedged MaxDD 1.6 pts worse (-41.6 -> -43.2)."
+      - "Front-loaded: dIC +0.0031 in half 1, +0.0004 in half 2. Composite IC NW t 5.24 -> 5.68 (plain t 6.43) nears the ~6 single-leg alpha-reviewer level: noted, not a trigger for a composite. Stage 3 from v13: icir_weighted 0.800 -> 0.902 (raw 0.464), equal_rank_decile 0.979 -> 0.983, buffered 0.945 -> 0.954, tier_neutral 0.826 -> 0.858, vol_targeted 0.909 -> 0.901."
+    construction_layer:                  # run 049, Phase E (D7, D15), GROSS and NET of the layer's modelled costs; reported, never judged; in-window only
+      run: "049"
+      stamps: {harness_sha: 3561590b660a, config_sha: 0d88328d5b10, composite_sha: 7fe6f001e708, data_sha: 198b281de1a0, universe_sha: 1c6512b922a8, layer_sha: 4b279fc317cd}
+      window: {book_start: "2001-01", book_end: "2021-12", n_months: 252, eval_end: "2021-12-31", include_holdout: false, layer_composite_pin: 7fe6f001e708}
+      book: "sector + market-beta neutral optimiser over v14's family-blend scores, buffered trading, gross budget G_t = 2 x clip(IC_t/0.02, 0, 1), Corwin-Schultz half-spread (harness-built, no composite leg), impact eta 0.5, borrow flat 25 bp; equal_rank_decile and buffered are the Stage 3 books UNHEDGED (beta about -0.45) over the same 252 months under the same cost model"
+      columns: [gross_ann_pct, gross_sharpe, net_ann_pct, net_sharpe, net_t_nw, net_beta_M, turnover_oneway_pct, cost_spread_pct, cost_impact_pct, cost_borrow_pct, net_maxdd_pct, cut_exyears_net_sharpe, cut_2011_2020_net_sharpe]
+      aum_100M:
+        layer:                     [4.08, 0.856, -0.29, -0.060, -0.24, -0.101, 36.0, 3.39, 0.79, 0.19, -36.7, -0.37, -0.56]
+        "layer_eta_0.25":          [4.08, 0.857, 0.11, 0.023, 0.09, -0.101, 36.0, 3.39, 0.40, 0.19, -32.4, -0.28, -0.50]
+        layer_eta_1:               [4.08, 0.857, -1.08, -0.227, -0.90, -0.101, 36.0, 3.39, 1.58, 0.19, -44.6, -0.55, -0.67]
+        layer_fixed_tier_spread:   [4.06, 0.854, 2.37, 0.502, 1.94, -0.101, 36.0, 0.71, 0.79, 0.19, -19.9, 0.25, -0.09]
+        layer_exec_half_month:     [2.98, 0.662, -1.38, -0.308, -1.22, -0.099, 36.0, 3.39, 0.79, 0.19, -46.3, -0.62, -0.73]
+        layer_tiered_borrow:       [4.08, 0.856, -0.99, -0.208, -0.82, -0.101, 36.0, 3.39, 0.79, 0.89, -44.4, -0.54, -0.73]
+        equal_rank_decile:         [12.52, 0.793, -7.95, -0.507, -2.02, -0.454, 117.7, 12.65, 7.56, 0.25, -95.0, -0.93, -1.22]
+        buffered:                  [11.27, 0.736, -1.77, -0.116, -0.47, -0.474, 77.9, 8.40, 4.38, 0.25, -84.0, -0.48, -0.87]
+        layer_no_buffer:           [6.38, 1.068, -5.07, -0.843, -3.39, -0.114, 90.7, 8.42, 2.79, 0.24, -76.2, -1.23, -1.32]
+        layer_no_beta_constraint:  [4.39, 0.805, 0.10, 0.018, 0.07, -0.135, 35.5, 3.33, 0.77, 0.19, -37.1, -0.28, -0.55]
+        layer_dollar_neutral_only: [4.43, 0.820, 0.18, 0.034, 0.13, -0.127, 34.9, 3.31, 0.75, 0.19, -35.5, -0.25, -0.53]
+      aum_1000M:
+        layer:                     [4.08, 0.857, -1.93, -0.409, -1.63, -0.101, 35.9, 3.38, 2.45, 0.19, -52.3, -0.75, -0.80]
+        "layer_eta_0.25":          [4.08, 0.857, -0.71, -0.150, -0.59, -0.101, 35.9, 3.38, 1.22, 0.19, -41.2, -0.47, -0.62]
+        layer_eta_1:               [4.09, 0.857, -4.39, -0.927, -3.73, -0.101, 36.0, 3.38, 4.91, 0.19, -68.7, -1.29, -1.16]
+        layer_fixed_tier_spread:   [4.07, 0.856, 0.73, 0.156, 0.61, -0.101, 35.9, 0.71, 2.45, 0.19, -22.8, -0.12, -0.33]
+        layer_exec_half_month:     [2.98, 0.662, -3.03, -0.678, -2.72, -0.098, 35.9, 3.38, 2.45, 0.19, -59.6, -1.02, -0.97]
+        layer_tiered_borrow:       [4.08, 0.856, -2.64, -0.559, -2.23, -0.101, 35.9, 3.38, 2.45, 0.89, -58.2, -0.92, -0.98]
+        equal_rank_decile:         [12.52, 0.793, -24.78, -1.587, -6.37, -0.446, 118.7, 12.77, 24.28, 0.25, -99.7, -2.10, -2.09]
+        buffered:                  [11.27, 0.736, -11.41, -0.754, -3.08, -0.470, 78.4, 8.45, 13.98, 0.25, -96.9, -1.21, -1.42]
+        layer_no_buffer:           [6.23, 1.046, -10.40, -1.705, -6.83, -0.113, 89.2, 8.30, 8.10, 0.23, -90.8, -2.14, -2.08]
+        layer_no_beta_constraint:  [4.39, 0.804, -1.52, -0.280, -1.14, -0.136, 35.4, 3.33, 2.40, 0.19, -52.5, -0.61, -0.79]
+        layer_dollar_neutral_only: [4.43, 0.820, -1.40, -0.257, -0.99, -0.126, 34.8, 3.30, 2.34, 0.19, -50.8, -0.58, -0.77]
+      aum_5000M:
+        layer:                     [3.79, 0.819, -4.02, -0.870, -3.49, -0.097, 34.1, 3.20, 4.43, 0.18, -66.9, -1.24, -1.22]
+        "layer_eta_0.25":          [3.78, 0.818, -1.81, -0.393, -1.56, -0.097, 34.1, 3.20, 2.21, 0.18, -50.8, -0.72, -0.84]
+        layer_eta_1:               [3.82, 0.822, -8.46, -1.800, -7.22, -0.098, 34.2, 3.21, 8.88, 0.18, -85.3, -2.25, -1.97]
+        layer_fixed_tier_spread:   [3.78, 0.818, -1.48, -0.324, -1.29, -0.097, 34.1, 0.66, 4.42, 0.18, -47.1, -0.64, -0.75]
+        layer_exec_half_month:     [2.78, 0.630, -5.04, -1.144, -4.64, -0.094, 34.1, 3.20, 4.43, 0.18, -71.7, -1.52, -1.37]
+        layer_tiered_borrow:       [3.79, 0.820, -4.70, -1.017, -4.08, -0.097, 34.1, 3.20, 4.43, 0.86, -70.9, -1.41, -1.39]
+        equal_rank_decile:         [12.52, 0.793, -56.90, -3.345, -11.87, -0.428, 121.0, 13.02, 56.14, 0.25, -100.0, -3.95, -3.61]
+        buffered:                  [11.27, 0.736, -29.36, -1.908, -7.65, -0.463, 79.3, 8.55, 31.83, 0.25, -99.9, -2.51, -2.39]
+        layer_no_buffer:           [5.37, 0.985, -13.89, -2.473, -9.91, -0.103, 77.6, 7.18, 11.85, 0.22, -95.4, -3.05, -2.99]
+        layer_no_beta_constraint:  [4.17, 0.783, -3.55, -0.667, -2.73, -0.133, 33.7, 3.16, 4.38, 0.18, -66.7, -1.05, -1.20]
+        layer_dollar_neutral_only: [4.25, 0.816, -3.43, -0.652, -2.53, -0.119, 33.3, 3.16, 4.33, 0.19, -65.5, -1.02, -1.18]
+      net_maxdd_episode: {layer_100M: "2002-09..2021-01", layer_1000M: "2002-09..2021-06", layer_5000M: "2002-09..2021-06", layer_fixed_tier_spread_100M: "2016-03..2021-01", gross_layer_100M: "-15.8, 2018-12..2020-12"}
+      cuts:                              # layer@100M; regime years from the D5 rule (declared 2000,2001,2021; 2000 precedes the book, effective 2001,2021)
+        cut_exyears: {effective: "2001,2021", n_months: 228, gross_ann_pct: 2.75, gross_sharpe: 0.647, net_ann_pct: -1.57, net_sharpe: -0.370, net_t_nw: -1.36, net_beta_M: -0.084, turnover_oneway_pct: 36.8}
+        cut_2011_2020: {n_months: 120, gross_ann_pct: 0.95, gross_sharpe: 0.222, net_ann_pct: -2.39, net_sharpe: -0.559, net_t_nw: -1.57, net_beta_M: -0.064, turnover_oneway_pct: 32.6}
+        annual_net_pct: "2001:15.8,2002:14.0,2003:-6.7,2004:-5.3,2005:-3.0,2006:1.4,2007:-8.2,2008:8.8,2009:-6.4,2010:0.9,2011:4.1,2012:0.0,2013:-2.2,2014:-0.7,2015:0.7,2016:2.3,2017:-4.5,2018:-0.8,2019:-6.5,2020:-15.5,2021:9.0"
+        tiers_net_cost_pct: {MEGA: [0.26, 0.65], MID: [-0.49, 1.01], SMALL: [-0.06, 2.70]}
+      risk_model: {bias_stat_mean: 2.58, bias_in_band_pct: 20.5, exante_vol_pct: 1.97, realised_vol_pct: 4.78, exp_beta_mean: 0.000, market_beta_own_estimate_pct: 90.4, budget_scaled_months: 42, budget_scaled_live: 40, flat_months: 2, flat_reason: "ic_nonpositive 2021-01, 2021-02", gross_budget_mean_live: 1.91, avg_gross_book: 1.50, avg_n_long: 938, avg_n_short: 969}
+      trading: {reproj_share_pct: [3.2, 3.3, 5.0], participation_hit_share_pct: [0.00, 0.26, 5.91], new_positions_delisting_n: 940, new_positions_delisting_pnl_pct: 0.005, implied_half_spread_bp: 39.2, fixed_tier_half_spread_bp: 8.3}   # [100M, 1000M, 5000M]; half-spread = spread cost / two-way traded notional
+      guards: {spread_measured_pct: 99.95, spread_floor_pct: 95, market_beta_first_month: "2000-01", beta_constraint_dropped_months: 0, max_beta_residual: 0, max_neutrality_residual: 0, name_cap_excess_max: 0, name_cap_excess_months: 0, months_gross_exceeds_budget: 0, applies_to: "27 layer rows; not applicable on the 6 reference rows", validation_warnings: 0}
+      character:
+        - "Information intact, costs exceed it: layer@100M gross 4.08%/yr, vol 4.76%, Sharpe 0.856 (NW t 3.27); measured-CS costs 4.36%/yr (spread 3.39, impact 0.79, borrow 0.19); net -0.29%/yr, Sharpe -0.06; -0.41 at $1B, -0.87 at $5B. Fixed tier spreads (2/5/12 bp, labelled as understating 1999-2007): net Sharpe +0.50 (t 1.94) / +0.16 / -0.32. Net Sharpe = gross Sharpe x (1 - cost/gross) within 0.005 on every $100M row (net vol equals gross vol); the gap grows with cost (0.08 on layer_no_buffer@$5B). Spread and borrow scale with leverage; impact grows faster."
+        - "Implied half-spread 39 bp per unit traded (41 bp if the gross budget stands in for 2x): 49-54 in 2001-02, 30-35 in 2003-07, 63-66 in 2008-09, 57 in 2020, the cached CS series' time profile. The daily CS estimate is floored at zero before averaging, which biases measured spreads up for liquid names; the true cost likely sits between the measured and the fixed-tier rows."
+        - "Return per unit turnover: equal_rank_decile 12.5% gross at 118% one-way and the layer 4.1% at 36% both earn about 0.11, but the buffer moves the ratio (buffered 0.145, layer_no_buffer 0.070): gross return is concave in turnover, not proportional. The turnover the books must pay is what Phase D selected (D10 turnover 28% at v0 -> 58% at v14), not a product of the layer."
+        - "Beta: ex ante 0 (max residual 0); ex post net beta on M -0.101 vs -0.135 (layer_no_beta_constraint) and -0.127 (dollar_neutral_only). The constraint costs 0.31 pp gross (4.39 -> 4.08) and lifts gross Sharpe 0.805 -> 0.856 (vol 5.45 -> 4.76); the trailing 36m stock beta removes only part of the realised loading. Same-months raw decile book: gross Sharpe 0.79 (run 042 over 1999-2021: raw 0.77, hedged 0.98)."
+        - "Front-loaded: net 2001 +15.8, 2002 +14.0, 2021 +9.0; 2003-2020 compounds to -36% net (+38% gross, 1.9%/yr). Ex-years cut (effective 2001, 2021; 2002, the second-best year, stays in) net Sharpe -0.37; 2011-2020 -0.56 (gross 0.95%/yr). Mirrors the composite's IC halves 0.050 / 0.028. Net MaxDD -36.7% runs 2002-09 to 2021-01."
+        - "Risk model underpredicts about 2.4x (ex-ante vol 1.97% vs realised 4.78%; bias stat 2.58, in band 20.5% of windows), likely why the optimiser adds little over the naive decile book (gross Sharpe 0.86 vs 0.79). References at $100M net: equal_rank_decile -7.9, buffered -1.8, layer_no_buffer -5.1, exec_half_month -1.4 (gross 4.08 -> 2.98: a quarter of gross accrues in the first half-month), tiered_borrow -1.0."
+    restated_on_data_sha_42587e08609a:   # D8 step 2 (run 053, in-window 1999-2021, HARNESS 1271266472a9); acceptance-time figures above untouched
+      run: "053"
+      vs_run: "052 (same harness, DATA 198b281de1a0): 28 fields identical, 54 moved; max |dIC| 9e-6; no verdict can move (decision d8_step2_restatement_within_margin)"
+      headline: {ic_mean: 0.038935, ic_tstat_nw: 5.681, icir: 0.387, ic_halves: [0.049594, 0.028275], ls_sharpe_hedged: 0.9964, ls_ann_return_pct_hedged: 16.344, ls_tstat_nw: 3.960, ls_maxdd_pct: -43.234, ls_raw_sharpe: 0.7902, ls_raw_ann_return_pct: 14.911, beta_fullwindow: -0.5560, beta_exante_mean: -0.5398, sharpe_ex_top_years: 0.6665, top_years: "2000,2001,2021", bear_bull: [1.2566, 1.1151], tier_sharpe_mega_mid_small: [0.275, 0.629, 0.922], turnover_d10_pct: 58.09}
+      excess_of_rf:   # diagnostic beside the declared hedge: hedged_t + beta_t*rf_t, rf = TB3MS(m)/1200 (owner_stop_and_ask_3_approved); bars unchanged
+        {ls_excess_sharpe: 0.9285, ls_excess_ann_return_pct: 15.091, ls_excess_tstat_nw: 3.749, ls_excess_maxdd_pct: -43.335, ls_excess_sharpe_ex_top_years: 0.6045, ls_excess_top_years: "2000,2001,2021", ls_rf_credit_pp: -1.254}
+      holdout_expectations: "decision holdout_expectations_v14_spend_snapshot (supersedes the run-042 expectations, kept as history)"
+    holdout:                             # D8 steps 3-4, spent once 2026-10-02 (owner_stop_and_ask_5_approved); 2022-01..2026-09, 57 months; no bar, no decision
+      runs: {canonical: "054 (--include-holdout, cut_holdout_*)", cross_check: "055 (--holdout-only; beta = 0 for 2022, 45 hedged months)", stage3: "056 (--include-holdout)", layer: "057 (--construction-layer --include-holdout)"}
+      stamps: {harness_sha: 1271266472a9, config_sha: 0d88328d5b10, composite_sha: 7fe6f001e708, data_sha: 42587e08609a, universe_sha: 1c6512b922a8, layer_sha: 4b279fc317cd}
+      continuity: "054 cut_inwindow_* equals run 053 on 20/20 fields to six places; 056 equal_rank_decile equals 054 full-window to six places"
+      expectations: "decision holdout_expectations_v14_spend_snapshot, written before any out-of-sample number"
+      vs_expectation:                    # [in-window expectation (run 053), holdout, source]
+        hedged_sharpe:          [0.9964, 0.5233, "054"]
+        hedged_ann_return_pct:  [16.34, 10.81, "054"]
+        hedged_ls_t_nw:         [3.96, 1.18, "054"]
+        ex_top3_hedged_sharpe:  [0.6665, -0.5717, "055 only (054 cut prints none); top years 2022,2024,2026 = 3 of 5 calendar years"]
+        excess_sharpe:          [0.9285, 0.4130, "054"]
+        excess_ann_return_pct:  [15.09, 8.54, "054"]
+        excess_ex_top3_sharpe:  [0.6045, -0.7084, "054; top years 2022,2024,2026"]
+        rf_credit_pp:           [-1.25, -2.26, "054"]
+        ic_mean:                [0.0389, 0.0300, "054; vs second-half benchmark 0.0283"]
+        ic_t_nw:                [5.68, 1.87, "054"]
+        raw_sharpe:             [0.7902, 0.1239, "054 (= 055)"]
+        raw_ann_return_pct:     [14.91, 3.01, "054 (= 055)"]
+        hedged_maxdd_pct:       [-43.23, -35.65, "054"]
+        layer_net_sharpe_100M:  [-0.06, -0.367, "057 layer@100M; expectation is run 049 on the old bytes (057 in-window restates it to -0.022)"]
+      holdout_detail:                    # 054 cut_holdout unless marked 055
+        ic: {ic_mean: 0.0300, ic_tstat_nw: 1.87, halves_055: [0.0567, 0.0043], annual: "2022:+0.105,2023:-0.002,2024:+0.031,2025:-0.021,2026:+0.040", decay_055: {h1: 0.0288, h3: 0.0235, h6: 0.0067, h12: 0.0087}}
+        ls_hedged: {ls_sharpe: 0.523, ls_tstat_nw: 1.18, ls_ann_return_pct: 10.81, ls_ann_vol_pct: 20.65, ls_maxdd_pct: -35.65, ls_hit_rate_pct: 59.6}
+        ls_raw: {ls_raw_sharpe: 0.124, ls_raw_ann_return_pct: 3.01, raw_maxdd_055_pct: -51.84, note: "-51.84 is also the 1999-2026 raw MaxDD (in-window -44.93): the deepest raw drawdown of the record is in the holdout"}
+        excess_of_rf: {ls_excess_sharpe: 0.413, ls_excess_ann_return_pct: 8.54, ls_excess_tstat_nw: 0.93, ls_excess_maxdd_pct: -37.42, ls_rf_credit_pp: -2.26}
+        beta: {exante_mean_054: -0.549, exante_mean_055: -0.504, realised_fullwindow_055: -0.836, beta_last: -1.108, inwindow: {exante_mean: -0.540, realised: -0.556}}
+        annual_hedged_ls_pct_056: "2022:60.0,2023:-7.9,2024:3.5,2025:-16.2,2026:18.4"
+        deciles_055_raw_pct_mo: "0.406,0.632,0.712,0.669,0.630,0.686,0.629,0.649,0.695,0.657"
+        tiers_055_raw: {MEGA: {ic: 0.0202, raw_ls_sharpe: -0.131, ann_pct: -5.20}, MID: {ic: 0.0404, raw_ls_sharpe: 0.126, ann_pct: 3.43}, SMALL: {ic: 0.0331, raw_ls_sharpe: 0.209, ann_pct: 4.07}}
+        bear_bull: {holdout_months_bear_bull_054: [12, 45], full_window_054: [1.262, 0.928], inwindow_053: [1.257, 1.115], h055: {bear: NA, bull: 0.063, n: [4, 41]}}
+        breadth_055: {turnover_d10_pct: 54.3, turnover_d1_pct: 45.0, avg_names_per_decile: 192.8, delisting_adjusted_pct: 0.37, coverage_pct: 100.0}
+        cross_check_055: {ls_sharpe: 0.584, ls_ann_return_pct: 12.20, ls_maxdd_pct: -35.52, ls_excess_sharpe: 0.477, rf_credit_pp: -2.21, ls_sharpe_ex_top_years: -0.572, validation: "57 < 120-month floor: INCONCLUSIVE by the harness's own rule (thin sample; decile-collapse text is the same floor, LS present 57/57)"}
+        full_window_054_1999_2026: {ic_mean: 0.0374, ic_tstat_nw: 5.84, ls_sharpe: 0.896, ls_ann_return_pct: 15.40, ls_maxdd_pct: -43.23, ls_raw_sharpe: 0.647, ls_beta_fullwindow: -0.608, ls_sharpe_ex_top_years: 0.616, top_years: "2000,2001,2021", ls_excess_sharpe: 0.818}
+      stage3_056:                        # NO cut_holdout fields printed for Stage 3 (D8 step 4 gap, not re-run); full window 1999-2026 and printed 2022-2026 annual hedged LS %
+        columns: [sharpe_1999_2026, raw_sharpe, beta_fullwindow, sharpe_ex_top_years, top_years, inwindow_sharpe_run048_old_bytes, annual_2022, annual_2023, annual_2024, annual_2025, annual_2026_ytd]
+        equal_rank_decile: [0.896, 0.647, -0.61, 0.62, "2000,2001,2021", 0.983, 60.0, -7.9, 3.5, -16.2, 18.4]
+        tier_neutral:      [0.764, 0.482, -0.70, 0.48, "2000,2021,2022", 0.858, 61.3, -10.2, 1.3, -17.1, 16.9]
+        icir_weighted:     [0.800, 0.369, -0.94, 0.59, "2000,2021,2022", 0.902, 34.7, -2.9, 9.0, -11.0, 15.7]
+        buffered:          [0.869, 0.604, -0.61, 0.61, "2000,2001,2021", 0.954, 53.3, -4.0, 4.7, -16.7, 16.3]
+        vol_targeted:      [0.822, 0.599, -0.33, 0.58, "2006,2011,2021", 0.901, 21.5, -4.9, -0.2, -8.0, 7.9]
+        equal_rank_decile_holdout: "= 054 cut_holdout (same series): Sharpe 0.523, 10.81%/yr"
+      layer_057:                         # holdout cut (57 months); net of the layer's modelled costs; in-window cut (252 months, 2001-2021) on the spend snapshot beside
+        columns: [ho_gross_ann_pct, ho_gross_sharpe, ho_net_ann_pct, ho_net_sharpe, ho_net_t_nw, ho_net_beta_M, ho_cost_spread, ho_cost_impact, ho_cost_borrow, ho_turnover_oneway_pct, ho_net_maxdd_pct, iw_gross_ann_pct, iw_net_ann_pct, iw_net_sharpe, run049_net_sharpe]
+        aum_100M:
+          layer:                     [0.74, 0.10, -2.66, -0.37, -0.73, -0.19, 2.83, 0.39, 0.18, 28.7, -25.4, 4.15, -0.10, -0.02, -0.06]
+          "layer_eta_0.25":          [0.75, 0.10, -2.46, -0.34, -0.67, -0.19, 2.83, 0.20, 0.18, 28.7, -24.8, 4.14, 0.28, 0.06, 0.02]
+          layer_eta_1:               [0.73, 0.10, -3.07, -0.42, -0.84, -0.19, 2.83, 0.79, 0.18, 28.8, -26.4, 4.15, -0.87, -0.18, -0.23]
+          layer_fixed_tier_spread:   [0.75, 0.10, -0.40, -0.05, -0.11, -0.19, 0.57, 0.39, 0.18, 28.7, -20.5, 4.14, 2.49, 0.52, 0.50]
+          layer_exec_half_month:     [0.82, 0.11, -2.58, -0.36, -0.71, -0.19, 2.82, 0.39, 0.18, 28.7, -25.5, 3.15, -1.10, -0.24, -0.31]
+          layer_tiered_borrow:       [0.74, 0.10, -3.36, -0.46, -0.91, -0.19, 2.83, 0.39, 0.87, 28.8, -27.1, 4.15, -0.81, -0.17, -0.21]
+          equal_rank_decile:         [3.01, 0.12, -14.45, -0.60, -1.37, -0.83, 12.70, 4.51, 0.25, 107.5, -73.4, 12.81, -7.62, -0.49, -0.51]
+          buffered:                  [3.06, 0.13, -7.57, -0.34, -0.75, -0.77, 7.95, 2.43, 0.25, 67.8, -63.8, 11.37, -1.63, -0.11, -0.12]
+          layer_no_buffer:           [0.85, 0.11, -7.74, -0.98, -1.95, -0.20, 7.01, 1.36, 0.22, 72.6, -38.7, 6.28, -4.97, -0.87, -0.84]
+          layer_no_beta_constraint:  [0.70, 0.10, -2.70, -0.37, -0.72, -0.19, 2.82, 0.39, 0.18, 28.8, -25.9, 4.18, -0.00, -0.00, 0.02]
+          layer_dollar_neutral_only: [0.63, 0.09, -2.74, -0.38, -0.73, -0.19, 2.80, 0.39, 0.18, 28.6, -25.9, 4.59, 0.30, 0.05, 0.03]
+        aum_1000M:
+          layer:                     [0.74, 0.10, -3.52, -0.49, -0.96, -0.19, 2.83, 1.25, 0.18, 28.8, -27.5, 4.16, -1.69, -0.36, -0.41]
+          "layer_eta_0.25":          [0.74, 0.10, -2.89, -0.40, -0.79, -0.19, 2.83, 0.62, 0.18, 28.8, -26.0, 4.15, -0.51, -0.11, -0.15]
+          layer_eta_1:               [0.74, 0.10, -4.77, -0.66, -1.31, -0.19, 2.83, 2.50, 0.18, 28.8, -30.6, 4.18, -4.07, -0.86, -0.93]
+          layer_fixed_tier_spread:   [0.74, 0.10, -1.26, -0.17, -0.34, -0.19, 0.57, 1.25, 0.18, 28.7, -22.3, 4.16, 0.90, 0.19, 0.16]
+          layer_exec_half_month:     [0.85, 0.12, -3.40, -0.47, -0.94, -0.19, 2.82, 1.25, 0.18, 28.7, -27.4, 3.15, -2.70, -0.59, -0.68]
+          layer_tiered_borrow:       [0.74, 0.10, -4.22, -0.58, -1.15, -0.19, 2.83, 1.25, 0.88, 28.8, -29.3, 4.16, -2.41, -0.51, -0.56]
+          equal_rank_decile:         [3.01, 0.12, -24.38, -1.01, -2.31, -0.83, 12.76, 14.38, 0.25, 108.0, -82.0, 12.81, -24.39, -1.57, -1.59]
+          buffered:                  [3.06, 0.13, -12.88, -0.57, -1.28, -0.76, 7.97, 7.71, 0.25, 68.0, -70.1, 11.37, -11.22, -0.74, -0.75]
+          layer_no_buffer:           [0.82, 0.10, -10.72, -1.35, -2.72, -0.20, 7.02, 4.30, 0.22, 72.8, -46.1, 6.26, -10.14, -1.78, -1.71]
+          layer_no_beta_constraint:  [0.72, 0.10, -3.53, -0.48, -0.94, -0.19, 2.82, 1.25, 0.18, 28.8, -28.0, 4.19, -1.57, -0.29, -0.28]
+          layer_dollar_neutral_only: [0.64, 0.09, -3.59, -0.49, -0.96, -0.19, 2.81, 1.24, 0.18, 28.6, -28.0, 4.60, -1.28, -0.24, -0.26]
+        aum_5000M:
+          layer:                     [0.70, 0.10, -5.07, -0.70, -1.39, -0.18, 2.82, 2.77, 0.18, 28.7, -31.3, 3.95, -3.71, -0.80, -0.87]
+          "layer_eta_0.25":          [0.71, 0.10, -3.68, -0.51, -1.01, -0.19, 2.82, 1.38, 0.18, 28.7, -27.9, 3.94, -1.54, -0.33, -0.39]
+          layer_eta_1:               [0.69, 0.09, -7.87, -1.08, -2.16, -0.18, 2.83, 5.55, 0.18, 28.8, -38.1, 3.96, -8.07, -1.72, -1.80]
+          layer_fixed_tier_spread:   [0.73, 0.10, -2.79, -0.39, -0.76, -0.19, 0.57, 2.76, 0.18, 28.7, -26.0, 3.94, -1.23, -0.27, -0.32]
+          layer_exec_half_month:     [0.84, 0.11, -4.93, -0.68, -1.37, -0.18, 2.82, 2.77, 0.18, 28.7, -30.9, 2.98, -4.67, -1.04, -1.14]
+          layer_tiered_borrow:       [0.70, 0.10, -5.77, -0.80, -1.58, -0.19, 2.83, 2.77, 0.88, 28.8, -33.0, 3.95, -4.40, -0.95, -1.02]
+          equal_rank_decile:         [3.01, 0.12, -42.73, -1.76, -4.00, -0.82, 12.89, 32.61, 0.25, 109.1, -91.8, 12.81, -56.39, -3.33, -3.34]
+          buffered:                  [3.06, 0.13, -22.57, -1.00, -2.24, -0.76, 8.02, 17.37, 0.25, 68.4, -79.6, 11.37, -29.07, -1.90, -1.91]
+          layer_no_buffer:           [0.60, 0.08, -15.38, -1.93, -3.84, -0.19, 6.88, 8.89, 0.22, 71.3, -55.9, 5.50, -13.54, -2.49, -2.47]
+          layer_no_beta_constraint:  [0.67, 0.09, -5.10, -0.70, -1.36, -0.19, 2.82, 2.77, 0.18, 28.8, -31.8, 3.98, -3.60, -0.67, -0.67]
+          layer_dollar_neutral_only: [0.58, 0.08, -5.16, -0.71, -1.39, -0.19, 2.80, 2.76, 0.18, 28.6, -31.8, 4.36, -3.39, -0.64, -0.65]
+        layer_100M_holdout_extra: {net_maxdd_episode: "2022-12-30..2026-05-29", net_worst_12m: "-17.5% to 2025-09-30", annual_gross_pct: "2022:20.8,2023:-0.3,2024:-7.4,2025:-8.8,2026:0.6", annual_net_pct: "2022:15.9,2023:-3.9,2024:-10.6,2025:-12.0,2026:-0.7", flat_months: 0, budget_scaled_live: 15, gross_budget_mean_live: [1.74, "in-window 1.91"], participation_hit_share_pct: 0.0, reproj_share_full_pct: 3.8, tier_net_sharpe: {MEGA: -0.41, MID: -0.19, SMALL: -0.28}, new_positions_delisting_n: 191}
+        restatement_049_to_057_inwindow: "same 252 months, layer config 4b279fc317cd; layer@100M gross 4.08 -> 4.15, spread 3.39 -> 3.30, net -0.29 -> -0.10 (Sharpe -0.060 -> -0.022), net beta -0.101 -> -0.098; fixed-tier 0.502 -> 0.519; layer @1B -0.41 -> -0.36, @5B -0.87 -> -0.80. Harness also moved (3561590b660a -> 1271266472a9) but its only change is the rf diagnostic, which the layer does not read: a restatement of bytes"
+      character:
+        - "Holdout is one year: 2022 hedged LS +60.0% with IC +0.105; 2023-2026 hedged annual -7.9, +3.5, -16.2, +18.4 (9 months) and IC -0.002, +0.031, -0.021, +0.040; IC halves 0.057 / 0.004. Mean IC 0.0300 is above the 0.0283 second-half benchmark but NW t 1.87 on 57 months; hedged Sharpe 0.52 (t 1.18) against 0.996 expected; ex-top-3 negative on both the hedged (055, -0.57) and the excess (054, -0.71) series."
+        - "Hedge-carried, as in Phase D (decision hedge_guard_negative_beta_property): raw D10-D1 3.01%/yr (Sharpe 0.12) vs hedged 10.81 (0.52), a hedge term of 7.8 pp/yr against 1.4 pp in-window (14.91 -> 16.34). The layer, beta-neutral ex ante, earned gross 0.74%/yr (Sharpe 0.10, against 0.86 in-window). Of the three readings only the hedged one, which carries a long-market hedge leg, has a return of any size, and even it has NW t 1.18."
+        - "Beta lag: ex-ante mean -0.55 (054) vs realised -0.84 on the holdout (055), beta_last -1.11; in-window the two agreed (-0.54 / -0.56). The trailing 36m estimate under-hedged by about 0.29 of market, a drag in the rising 2023-2026 market: the hedged headline is neither the raw book nor a neutral one. The layer shows the same lag (ex-ante 0, realised net beta -0.19 vs -0.10 in-window)."
+        - "Shape gone: raw deciles D1 0.41 then D2..D10 0.63-0.71%/mo, flat; the spread is the short bottom decile only. Raw tiers MEGA -0.13 / MID 0.13 / SMALL 0.21 Sharpe. The raw MaxDD of the whole record (-51.8%) is in the holdout. 055 cross-check: IC and raw identical; hedged 12.20%/yr (Sharpe 0.58) vs 10.81, as 055 left 2022 (a falling market for a negative-beta book) unhedged; the harness marks 57 months INCONCLUSIVE by its 120-month floor."
+        - "Layer holdout: layer@100M gross 0.74, costs 3.40 (spread 2.83, impact 0.39, borrow 0.18), net -2.66%/yr, Sharpe -0.37 (expected -0.06; in-window on these bytes -0.02); fixed-tier spreads net -0.05; -0.49 at $1B, -0.70 at $5B. Gross 2022 +20.8 then -0.3, -7.4, -8.8, +0.6; net MaxDD -25.4% 2022-12 to 2026-05; no flat month, 15 of 57 budget-scaled, no participation hit. Stage 3 holdout Sharpes are not printed (056 has no cut fields); its 2022-2026 annual returns show the same 2022-then-flat profile in every variant."
